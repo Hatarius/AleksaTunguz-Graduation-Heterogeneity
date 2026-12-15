@@ -1,0 +1,419 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,threeparttable,multirow}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\usepackage[authoryear,round]{natbib}
+\usepackage{setspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,pdfauthor={Aleksa Tunguz},pdfcreator={},pdfproducer={}]{hyperref}
+\usepackage{float}
+\usepackage{placeins}
+\makeatletter
+\let\oldtable\table \let\endoldtable\endtable
+\renewenvironment{table}[1][]{\oldtable[!htb]}{\endoldtable}
+\let\oldfigure\figure \let\endoldfigure\endfigure
+\renewenvironment{figure}[1][]{\oldfigure[!htb]}{\endoldfigure}
+\makeatother
+\let\Oldsubsection\subsection
+\renewcommand{\subsection}{\FloatBarrier\Oldsubsection}
+\let\Oldsection\section
+\renewcommand{\section}{\FloatBarrier\Oldsection}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
+\graphicspath{{figures/}}
+\input{tables/numbers.tex}
+\setstretch{1.15}
+
+\title{Who Escapes? Heterogeneous Effects of the Graduation Program by Baseline Poverty in a Randomized Trial}
+\author{Aleksa Tunguz\thanks{University of Toronto, ECO1465 Applied Causal Machine Learning, Fall 2026. Every table, figure and number in the paper is produced by the accompanying code.}}
+\date{December 2026}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{0.22\textheight}
+{\LARGE\bfseries Who Escapes? Heterogeneous Effects of the\\[0.2em] Graduation Program by Baseline Poverty\\[0.2em] in a Randomized Trial\par}
+\vspace{3em}
+{\large Aleksa Tunguz\par}
+\vspace{0.3em}
+{\normalsize Student Number: 1004950608\par}
+\vspace{0.8em}
+{\normalsize Department of Economics, University of Toronto\par}
+\vspace{3em}
+{\normalsize Final Project\\ ECO1465: Applied Causal Machine Learning\\ Professor Nazanin Khazra\par}
+\vspace{2em}
+{\normalsize December 2026\par}
+\end{titlepage}
+\setcounter{page}{1}
+
+%==========================================================================
+\section{Introduction}
+%==========================================================================
+The Graduation program, pioneered by BRAC in Bangladesh in 2002, has grown over the last 20 years into one of the most widely used approaches to helping the ultra-poor. It gives households a productive asset, usually livestock, together with a few months of consumption support, training, help with saving and regular coaching visits. It is considerably more expensive than a typical cash transfer, costing about 2,700 to 5,200 dollars (PPP) per household in the sites studied here, and the frequent coaching visits, often in remote areas, make it harder to run. Its appeal is that it may help households escape a poverty trap. If households below some level of assets cannot save or invest enough to grow while households above it can, a push past that level starts accumulation that continues after the program ends \citep{carter2006,kraay2014}. 
+
+This paper uses the data from the \citet{banerjee2015} paper, a six-country evaluation of the Graduation program, and asks whether the households that were poorest before the program gained less from it than households that were slightly better off, and whether that gap grew after the program ended. This matters first for targeting. A program with a fixed budget has to choose between reaching the most deprived households and reaching the households where each dollar raises welfare most. For cash transfers in Kenya, \citet{haushofer2025} find that these goals conflict, because the most deprived households are not the ones with the largest effects. If the same is true of the graduation package, targeting the poorest has a cost in impact. It also matters for the theory behind the program. Under a trap, a package of fixed size is most likely to leave the poorest short of the threshold, so their gains should be smaller and should fade. Under diminishing returns to capital the poorest should gain at least as much as anyone.
+
+The evaluation by \citet{banerjee2015} found that the program raised consumption, assets, income, financial inclusion and food security for at least a year after it ended. The study estimates quantile treatment effects, and finds that effects are smaller at the bottom of the endline consumption distribution. They call this a puzzle, and list four possible explanations: lower returns for the poorest, households eating the asset, a poverty trap, and differences in ability, without testing them. A quantile effect compares, say, the 10th percentile of treated and control consumption at endline. As \citet{bitler2006} point out, this equals the effect on a particular household only if treatment keeps households in the same rank order. In a program such as this involving asset transfers and coaching, this assumption is unrealistic. For example, some herds of animals may grow, and some animals die due to disease, so the households at the bottom of the treated distribution at endline are not necessarily the ones who started the poorest. Thus, the quantile effects approach cannot tell us whether the graduation program’s effects differ by baseline poverty. To answer the question, effects have to be estimated conditional on poverty measured before treatment.
+
+A closer test of a poverty trap may be whether the gap widens over time, and evidence from the literature can help guide the approach. \citet{balboni2022} find an asset threshold in eleven years of data from the BRAC Bangladesh program. \citet{assaad2026} randomize the size of the asset transfer in Egypt and find that a larger transfer does not lead to faster growth afterwards. \citet{kondylis2021} find that bigger pushes do not make effects last longer, and \citet{barker2024} find that effects at the Ethiopian site of this study shrank over seven years. As \citet{carter2006} explain, a true trap and club convergence, where households with different skills or land settle at different steady states, both make poorer households fall further behind. A widening gap is therefore necessary for a trap but not enough to show one, and the more direct check is whether assets themselves show a threshold.
+
+Assignment in the \citet{banerjee2015} study was randomized within villages, and in five of the six countries every assigned household took part in the program, so comparing treated and control households there gives the average effect of the program itself rather than of being offered it. This paper uses that design to apply causal machine learning methods and estimate how the effect differs across households. I first measure baseline poverty with an index of six baseline components ranked within country, since in this sample consumption per person mostly sorts households by size. This index is checked against later welfare and against India, a site that was never used to build it. I then estimate the effect at each level of baseline poverty with cross-fitted doubly robust scores \citep{semenova2021}, which use the experiment's known assignment probabilities and so give valid confidence intervals even when the machine learning inside them predicts poorly. I also compare this pre-specified dimension with methods that let the data choose, including a causal forest and generic machine learning inference \citep{chernozhukov2018gates}. \citet{chowdhury2024} use causal forests on the BRAC program to find who gains most. I instead fix the dimension that targeting and the trap theory care about, and I test the trap's prediction about time.
+
+The poorest gained as much consumption and as many assets as the least poor, but only about a third as much income and financial inclusion. Between the two endlines the gap widened for income, financial inclusion and food security, but significantly only for food security.  Section \ref{sec:data} describes the data and Section \ref{sec:strategy} the identification, the poverty index and the estimators. Section \ref{sec:results} presents the results, from average effects through Level 1, Level 2 and cost-benefit, and Sections \ref{sec:discussion} and \ref{sec:conclusion} discuss and conclude.
+
+
+%==========================================================================
+\section{Data and Summary Statistics}\label{sec:data}
+%==========================================================================
+\subsection{The experiment}
+The data are the public replication files of \citet{banerjee2015} \citep{ipa2015}. The program ran in six countries between 2007 and 2014, each time delivered by a local partner and evaluated as a separate randomized trial (Figure \ref{fig:map}, Table \ref{tab:sites}). Eligible households were the poorest in their village, identified by a participatory wealth ranking followed by a means test. In Ethiopia and Pakistan eligible households were randomized individually within villages. In Ghana, Honduras and Peru, villages were first randomized into treatment and pure-control villages, and households were then randomized within the treatment villages.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_map.pdf}
+\caption{The six sites of the Graduation experiment}\label{fig:map}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} Marker area is proportional to the number of households. Share treated is among households in randomized strata. India (hollow) is held out of the main analysis.\end{minipage}
+\end{figure}
+
+\input{tables/tab_sites.tex}
+
+Households were surveyed three times (Table \ref{tab:sites}, Panel B). The baseline came 6 to 15 months before the asset transfer, endline 1 came 18 to 29 months after it, around the end of the program, and endline 2 came 30 to 41 months after it. There was no midline survey, but some sites ran short consumption surveys between rounds, and as in the authors' analysis these only enter as controls. Response was at least 89 percent in every site and round except Pakistan, where 83 percent of households were found at endline 1 and 79 percent at endline 2 (Panel C).
+
+India is held out because only 52 percent of its assigned households took up the program, and I use it only as an out-of-sample check. The main sample has \nsizeMain{} households. The \nsizePureControl{} households in pure-control villages add no comparison within a randomization stratum, so the heterogeneity analysis uses the experimental sample of \nsizeExp{} households in randomized strata. The pure controls are used to train the poverty measures and test spillovers.
+
+\subsection{Data construction and key variables}
+Following the authors, each outcome is standardized by the mean and standard deviation of control households in the same country and round, so effects are in control standard deviations (SD) and can be compared across sites. The five countries are pooled, but treated and control households are always compared within a randomization stratum. As in the authors' code, a missing baseline value is set to zero with a missing-value indicator. Dollar values are 2014 PPP dollars, winsorized at the 99th percentile within country and round.
+
+I use the same five outcome indices as Banerjee et al.\ (2015), each of which combines several survey measures of one outcome. Consumption per person per month was their primary outcome. The asset index covers livestock, tools and household durables, and income and revenues adds up livestock, crop, business and wage income. Financial inclusion combines savings, deposits and loans, and food security is built from questions on skipped meals and days without enough food. I use endline 2 as the main specification because the trap argument is about what lasts after the program ends. Effects are compared across baseline poverty, measured by the index built in Section \ref{sec:index_def}.
+
+\subsection{Summary statistics}
+Table \ref{tab:desc} follows the experimental sample through the three rounds. At baseline the two arms look alike, with a largest normalized difference of 0.065 (self-rated status) and a difference of 0.012 in the poverty index (the baseline poverty measure built in Section \ref{sec:index_def}). The small differences in assets and self-rated status are still statistically significant, and the joint test rejects at $p=\njointBalanceExpP$, which is one reason every outcome regression controls for the baseline value of the outcome. Treated households are ahead in every outcome by endline 1, and at endline 2 they still consume about 4 dollars more per person and earn about 42 dollars more per month.
+
+\input{tables/tab_desc.tex}
+
+Figure \ref{fig:traj} gives a first look at the question with raw means for the poorest and least-poor fifths of the poverty index. In both arms, consumption and food security rise after baseline for the poorest fifth and fall for the least-poor fifth. This is regression to the mean. A household that looks very poor in one round was partly unlucky in it, so its next round tends to look better whether or not it was treated. Because this happens equally in both arms, it does not bias the comparisons between them, but it does make baseline poverty a noisy measure. The raw gap between treated and control households also differs by group. Consumption per person is \nrawConsGapPoor{} dollars higher among treated households in the poorest fifth and \nrawConsGapRich{} dollars higher in the least-poor fifth, while monthly income is \nrawIncGapPoor{} and \nrawIncGapRich{} dollars higher.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_traj.pdf}
+\caption{Raw outcomes over the three survey rounds, by treatment arm and baseline poverty}\label{fig:traj}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} Experimental sample. Means for the poorest and least-poor fifth of the poverty index (within country). Dollar values winsorized at the 99th percentile within country and round.\end{minipage}
+\end{figure}
+
+Two features of the data limit the analysis. Every household is ultra-poor by selection, so baseline poverty varies over a narrow range, and a threshold lying outside it could not be found. Baseline poverty is also measured in a single round, and as the rebound of the poorest fifth in Figure \ref{fig:traj} suggests, part of what looks like deep poverty is a bad round. This measurement error pulls estimated gradients toward zero, and any gradient I find is more likely understated than overstated.
+
+%==========================================================================
+\Oldsection{Identification and Empirical Strategy}\label{sec:strategy}
+%==========================================================================
+\subsection{Identification}\label{sec:ident}
+The causal estimates in this paper rest on the lottery. Within each randomization stratum, households were assigned by chance, so treated and control households are alike in expectation in everything, observed or not, including the motivation and connections that a program choosing its own participants would select on. Three conditions are needed for this to carry over to the estimates, and the data support each of them. The first is that assignment is unrelated to household characteristics, which Table \ref{tab:desc} confirms. The second is that the households observed at endline are still comparable across arms, which requires balanced attrition and full compliance. Within strata, the probability that endline-2 consumption is observed differs between arms by \nrespDiff{} (SE \nrespDiffSE) and by at most \nrespDiffMax{} in any poverty quintile (Appendix Table \ref{tab:attrition}), and compliance is complete. The third is SUTVA, which says that a household's outcomes do not depend on whether its neighbours were treated. In Ghana, Honduras and Peru, control households in treatment villages and households in pure-control villages can be compared, and their endline-2 consumption differs by only \nspillCons{} SD (SE \nspillConsSE). Endline-1 income is the exception, with a difference of \nspillIncOne{} SD (SE \nspillIncOneSE), and I come back to it in Section \ref{sec:l2}.
+
+Figure \ref{fig:dag} separates what varies at the level of the randomization stratum from what varies between households. The stratum $V$ is a village or a small group of villages. It sets the probability of treatment $e$ and also affects outcomes through prices, markets and the implementing partner, so $D\leftarrow V\rightarrow Y$ is a back-door path, and stratum fixed effects close it. Nothing at the household level points into $D$, because inside a stratum the lottery did not use any information about the household.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[>={Stealth[length=2mm]},
+  v/.style={draw, rounded corners, minimum width=2.2cm, minimum height=0.85cm, align=center, font=\footnotesize, fill=white},
+  u/.style={v, dashed}]
+\node[v] (V) at (-1.0,5) {Stratum $V$\\(country, village;\\ sets $e$)};
+\node[u] (U) at (7.6,5) {Unobserved $U$\\(ability, motivation)};
+\node[v] (H) at (2.6,3) {Household traits $H$\\(size, composition,\\ education)};
+\node[v] (A) at (5.9,3) {Assets and\\ income sources $A$};
+\node[v] (T) at (9.2,3) {Existing transfers $T$\\(PSNP, Juntos)};
+\node[v] (P) at (6.2,1.3) {Baseline poverty $P$\\(index)};
+\node[v] (D) at (-1.0,0) {Assignment $D$\\(lottery within $V$)};
+\node[v] (M) at (3.2,-1.4) {Program $M$\\(asset, stipend, training)};
+\node[v, fill=gray!15] (DP) at (6.2,0) {$D\times P$};
+\node[v, minimum width=2.4cm] (Y) at (12.6,1.3) {Endline\\ outcome $Y$};
+\node[font=\footnotesize\itshape, anchor=west] (SL) at (-2.2,6.05) {Stratum level};
+\begin{scope}[on background layer]
+\node[draw=gray, dashed, fill=gray!5, rounded corners, fit=(U)(H)(A)(T)(P), inner sep=7pt, label={[font=\footnotesize\itshape, anchor=north west]north west:Household level}] (HL) {};
+\node[draw=gray!70!black, fill=gray!18, rounded corners, fit=(H)(A)(T), inner sep=5pt] (X) {};
+\node[draw=gray, dashed, fill=gray!5, rounded corners, fit=(V)(SL), inner sep=5pt] {};
+\end{scope}
+\draw[->] ([xshift=-5mm]V.south) -- ([xshift=-5mm]D.north);
+\draw[->] ([xshift=12mm]V.north) -- ++(0,1.5) -| ([xshift=7mm]Y.north);
+\draw[->, gray] ([xshift=5mm]V.south) |- (P.west);
+\draw[->] (U.south) -- (U.south |- X.north);
+\draw[->] (U.east) -| (Y.north);
+\draw[->] (H) -- (A);
+\draw[->] (P.north |- X.south) -- (P.north);
+\draw[->] (X.east) -| ([xshift=-7mm]Y.north);
+\draw[->] (P) -- (Y);
+\draw[->] (D) -- (M); \draw[->] (M.east) -| (Y.south);
+\draw[->, line width=1.6pt] (D) -- (DP); \draw[->, line width=1.6pt] (P) -- (DP); \draw[->, line width=1.6pt] (DP) -- (Y);
+\node[font=\small\bfseries, anchor=west] at (-2.4,7.6) {(a) The experiment};
+\end{tikzpicture}}\\[0.6em]
+\begin{tikzpicture}[>={Stealth[length=2mm]},
+  v/.style={draw, rounded corners, minimum width=2.2cm, minimum height=0.75cm, align=center, font=\footnotesize, fill=white}]
+\node[v] (V2) at (0,1.8) {Stratum $V$};
+\node[v] (S2) at (5,1.8) {Baseline consumption $S$\\(part of $P$)};
+\node[v] (D2) at (0,0) {Assignment $D$};
+\node[v] (Y2) at (5,0) {Outcome $Y$};
+\draw[->] (V2) -- (D2); \draw[->] (V2) -- (Y2); \draw[->] (S2) -- (Y2); \draw[->] (D2) -- (Y2);
+\draw[->, very thick] (S2) -- (D2);
+\node[font=\small\bfseries, anchor=west] at (-1.4,2.9) {(b) The biased sample of the Benchmark Exercise};
+\end{tikzpicture}
+\caption{Causal graphs for the experiment and for the biased sample}\label{fig:dag}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} Dashed node: not observed. Arrows into and out of the shaded box apply to each of $H$, $A$ and $T$. The grey arrow is weak because $P$ is ranked within country, so only differences between villages remain. (a) Only the stratum points into assignment, so stratum fixed effects identify the average effect. The thick path through $D\times P$ is the poverty gradient. It describes how the effect differs with $P$ but not what poverty causes, because $P$ moves together with $U$, $H$, $A$, $T$ and $V$, and any of them can also change the size of the effect. (b) The thick arrow is the keep-rule. In the kept sample it makes $D$ depend on $S$, so the adjustment set becomes $\{S,V\}$.\end{minipage}
+\end{figure}
+
+Household traits $H$, assets and income sources $A$, existing transfers $T$ and unobserved traits $U$ such as ability and motivation all shape baseline poverty $P$ and later outcomes $Y$. Stratum fixed effects do nothing about these because they differ between neighbours. Controlling for the household's baseline outcome absorbs the part of $U$ that already showed up at baseline, but not the rest. For the average effect this is not a problem, because $U$ has no arrow into $D$.
+
+It does matter for the heterogeneity analysis. The poverty gradient is the path from $D\times P$ to $Y$. Since $D$ is randomized and $P$ is measured before it, the gradient correctly describes how the effect differs across baseline poverty. It is not the effect of poverty itself. A household that was poorer at baseline also differs in size, assets, ability, transfers and location, and any of these could be what changes its gain. In causal-inference terms, poverty is an effect modifier here. A finding that the poorest gain less income tells a program which households gain less. It does not say that making a household poorer would lower its gain. Section \ref{sec:l1} checks how much of the gradient survives when the main correlates of poverty are held fixed.
+
+\subsection{Measuring baseline poverty}\label{sec:index_def}
+The analysis needs a ranking of households by how poor they were before the program. Project 1 ranked households by consumption per person, the most common poverty measure, and it has two problems for this question. One round of consumption is noisy, and dividing household consumption by the number of members ignores that children consume less and that members share housing, fuel and cooking, so larger households look poorer than they are \citep{lanjouw1995}. In this sample the rank correlation between consumption per person and household size is \nrhoConsSize.
+
+I therefore combine six baseline components: consumption per person, the asset index, food security, total income, savings and self-rated economic status. Each component is converted to a percentile within the household's country. The available components are averaged with equal weights, and the average is ranked again within country, so the index runs from 0 for the poorest to 1 for the least-poor household in each country. Savings were not recorded at baseline in Ethiopia and Pakistan, and self-rated status was not recorded in Ghana and Peru, so the index has five components there. An earlier version filled the missing component with 0.5, which pulled those households toward the middle, and I dropped that for a plain average of what is observed. 
+
+Figure \ref{fig:index}a shows that every component rises across fifths of the index, and no single component drives it. Panel (b) shows the household-size problem. Ranked by consumption per person, the poorest fifth has \nsizeQoneCons{} members on average and the least-poor fifth \nsizeQfiveCons. Ranked by the index, the numbers are \nsizeQonePov{} and \nsizeQfivePov, and the rank correlation with size is \nrhoPovSize. A gradient across the index therefore does not simply reflect household size. 
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_index.pdf}
+\caption{What the baseline poverty index measures}\label{fig:index}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} Five-country sample ($N=\nsizeMain$). (a) Mean within-country percentile of each component by fifth of the index. (b) Mean household size by fifth of the index and of consumption per person.\end{minipage}
+\end{figure}
+
+Equal weights are a choice, and I check them against two alternatives. The first learns the weights by non-negative least squares to predict later welfare among untreated households, putting \nwAsset{} on assets and \nwCons{} on consumption (Appendix Table \ref{tab:weights}). The second is a machine-learned proxy means test that averages the predictions of five learners (Section \ref{sec:index}). Both predict later welfare a little better (Appendix Table \ref{tab:index}), but both are more correlated with household size (\nrhoWSize{} and \nrhoMLSize) because larger households own more assets. I keep equal weights as the main measure since they are transparent, use no outcome data and avoid the size problem. Poverty as the dimension of heterogeneity comes from the trap theory and the targeting question. The index itself was not pre-registered, so every result is also reported under the alternatives.
+
+\subsection{Estimating effects by baseline poverty}\label{sec:est}
+The average effect is estimated with the authors' ANCOVA regression
+\begin{equation*}
+Y_{i}=\alpha_{s(i)}+\tau D_i+\rho\, Y_i^{0}+W_i'\gamma+\varepsilon_i,
+\end{equation*}
+where $Y_i$ is the endline outcome index of household $i$, $D_i$ its assignment, $Y_i^0$ the baseline value of the outcome, $W_i$ the authors' household controls and $\alpha_{s(i)}$ a fixed effect for its randomization stratum. Standard errors are clustered at the unit of randomization.
+
+In Project 1 I estimated heterogeneity by adding $D_i\times P_i$ to this regression, which controls for baseline variables only linearly. Here every household instead gets a doubly robust score
+\begin{equation*}
+\hat\psi_i=\hat\mu_1(X_i)-\hat\mu_0(X_i)+\frac{D_i\,[Y_i-\hat\mu_1(X_i)]}{e_i}-\frac{(1-D_i)\,[Y_i-\hat\mu_0(X_i)]}{1-e_i}.
+\end{equation*}
+The first part predicts the household's effect from its baseline variables $X_i$ (27 household characteristics, the poverty index and the authors' controls). It uses gradient-boosting models $\hat\mu_1$ and $\hat\mu_0$ of the outcome with and without treatment. The second part corrects this prediction with the household's actual outcome, weighted by the inverse of the probability of being in its arm. Averaged over any group of households defined by baseline variables, the score is an unbiased estimate of that group's effect as long as $e_i$ is correct, even when the outcome predictions are poor. In this experiment $e_i$ is known, because it is the share of households in the stratum that the lottery assigned to treatment, adjusted at endline 1 for which households were in the short consumption surveys. The outcome models are cross-fitted over five folds of whole villages, and each fold contains villages from all five countries. A household's predictions never come from a model trained on it or its neighbours.
+
+Regressing the scores on a constant and $P_i$ \citep{semenova2021} gives the \emph{gradient}, the coefficient on $P_i$. Since $P_i$ runs from 0 to 1 in every country, the gradient is the difference in the effect between the least-poor and the poorest household along a straight line. A positive gradient means the less poor gained more, as a trap or a lack of complementary inputs among the poorest would predict. A negative gradient means the poorest gained more, as diminishing returns would predict. Mean scores within poverty quintiles show the shape without imposing a line, and adding $P_i^2$ tests for a hump. Errors in the outcome models only affect this projection at second order, so ordinary regression standard errors are valid. I cluster them at the unit of randomization and adjust for testing five outcomes with sharpened $q$-values \citep{anderson2008}. For Level 2, each household's scores from both endlines are stacked and regressed on $P_i$, an endline-2 indicator and their interaction. The interaction coefficient is the change in the gradient.
+
+The other models answer narrower questions. Lasso, Ridge and the trees predict untreated households' later welfare. Matching, inverse probability weighting (IPW), doubly robust estimation \citep{robins1994}, double machine learning \citep[DML;][]{chernozhukov2018dml} and DoWhy \citep{sharma2020dowhy} have nothing to correct in a clean experiment, so I test them on a deliberately biased sample in the Benchmark Exercise. On the experimental sample, the meta-learners \citep{kunzel2019,kennedy2023}, DML and the causal forest \citep{athey2019} estimate effects that may vary with any baseline variable, and generic machine learning inference tests whether that variation is real.
+
+%==========================================================================
+\section{Results}\label{sec:results}
+%==========================================================================
+\subsection{Average effects}\label{sec:ate}
+Table \ref{tab:ate} reproduces the authors' pooled Table 3 and then drops India. In the five-country sample the program raises endline-2 consumption by \nateConsTwo{} SD, assets by \nateAssetTwo, income by \nateIncrevTwo, financial inclusion by \nateFinTwo{} and food security by \nateFoodsecTwo, all significant at 1 percent. Income and financial-inclusion effects fall by 40 to 50 percent between the endlines, once the stipend and coaching stop, while the other effects hold up. These are also the two outcomes whose effects differ most with baseline poverty (Section \ref{sec:l1}), and Section \ref{sec:l2} asks whether the fall is larger for the poorest. The last row is the benchmark for the Benchmark Exercise, the same regression on the experimental sample. It gives $\hat\tau_{RCT}=\ntauRCT$ (cluster-bootstrap 95\% CI [\ntauRCTlo, \ntauRCThi], $N=\ntauRCTn$), almost the same as the five-country estimate.
+
+\input{tables/tab_ate.tex}
+
+\subsection{Who stays poor? Regularization and tree-based models}\label{sec:index}
+The prediction models look for the baseline variables that mark households that stay poor. They are trained on the \nnTrainIndex{} untreated households (controls and pure controls) to predict later welfare, the mean of the consumption, asset, food-security and income indices over both endlines. Treated households are left out because a model trained on their later welfare would partly rank households by how much they gained, biasing the gradient toward finding one \citep{abadie2018}. The equal-weight index uses no training.
+
+Table \ref{tab:reg} shows that Lasso, with its penalty chosen by cross-validation over village-grouped folds, keeps \nlassoKept{} of the \nlassoK{} variables. OLS gives every variable a coefficient, but Lasso shows that about half of them carry no signal, and it loses nothing in cross-validated error by dropping them. The asset index has by far the largest coefficient, followed by consumption per person and household durables, and Ridge gives the same ordering. Paid labour income enters negatively, meaning that households that depend on casual wage work stay poorer, as the occupational view of ultra-poverty in \citet{bandiera2017} suggests. These results shaped two later choices. The index is built from the components that carry signal, and consumption, the second strongest predictor, became the selection variable in the Benchmark Exercise.
+
+\input{tables/tab_reg.tex}
+
+The pruned tree in Figure \ref{fig:trees} splits first on the asset index and then on consumption. The first line it draws between households that stay poor and those that do not is an asset line, the dimension a trap would work through. When I remove every asset variable, the tree splits on consumption, agricultural income and self-rated status instead, and its out-of-fold $R^2$ falls from \nrTwoPrunedtree{} to \nrTwoTreeNoAsset. The random forest's permutation importance ranks the asset index, household assets and productive assets first. These are nested measures of the same holdings that share the credit, a redundancy among predictors that does not carry over to the index, which uses the asset index once. Income, loans and health add little because they partly proxy for assets and are noisier. Assets and consumption are therefore what mark the households that stay poor, and Section \ref{sec:meta} checks whether the causal forest picks the same variables when it predicts who gains.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{fig_tree.pdf}\\[0.3em]
+\includegraphics[width=0.55\linewidth]{fig_rf_importance.pdf}
+\caption{Pruned regression tree (top) and random forest permutation importance (bottom)}\label{fig:trees}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} Untreated households ($N=\nnTrainIndex$). Target: later welfare (control SD). Variables are within-country percentiles. Households meeting a split rule go left. Final groups are numbered from lowest (1) to highest mean later welfare. Importance: increase in held-out error when a variable is permuted.\end{minipage}
+\end{figure}
+
+In the error table (Table \ref{tab:pred}) every model reaches an out-of-fold $R^2$ of about 0.2, and the forests and boosting gain little over Lasso, so the relation between baseline data and later welfare is close to linear. The ensemble of five learners is the most accurate ($R^2$ of \nrTwoEnsemble) and becomes the machine-learned index.
+
+\input{tables/tab_pred.tex}
+
+Because there is no true poverty ranking to compare against, Table \ref{tab:validity} applies six validity checks to the index and to five alternative rankings. The equal-weight index predicts who stays poor without the program better than consumption alone (AUC \nvalAUCeq{} against \nvalAUCcons) and misses fewer of the persistently poor. It also ranks households with an unschooled head as poorer, is unrelated to a placebo split and is stable under random weights, while its components are only loosely related, as expected for an index of different deprivations \citep{diamantopoulos2001}. It is not the best ranking on every row. The asset index alone predicts slightly better but rises strongly with household size (0.31), and consumption tracks Peru's poverty scorecard more closely. The equal-weight index is the only ranking that predicts well while staying nearly unrelated to size. In India, where nothing was trained, its AUC is \nvalAUCeqIndia.
+
+\input{tables/tab_validity.tex}
+
+\subsection{Benchmark Exercise}\label{sec:bench}
+The Benchmark Exercise tests the observational estimators where the right answer is known. Following Recipe B, each household in the experimental sample is kept with probability $1/(1+\exp[-\gamma(2D_i-1)S_i])$, where $S_i$ is standardized baseline consumption per person, $\gamma=\nbenchGamma$ and the seed is \nbenchSeed. The rule over-represents treated households with high consumption and control households with low consumption, and since consumption strongly predicts later welfare, this creates real bias. I first tried the poverty index as $S$, but selection on it pushed the propensity scores toward 0 and 1 and overlap failed. The biased sample has \nbenchKept{} households (\nbenchShare{} of the experimental sample), and a logit of $D$ on $S$ in it returns \nbenchLogitS, close to $\gamma$. Figure \ref{fig:overlap} shows that the propensity scores of the two arms are shifted but still overlap over the whole range. In the kept sample the keep-rule makes $D$ depend on $S$ (Figure \ref{fig:dag}b), so the back-door set that DoWhy identifies becomes $\{S,V\}$.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\linewidth]{fig_overlap.pdf}
+\caption{Estimated propensity scores in the biased sample}\label{fig:overlap}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} Biased sample ($N=\nbenchKept$). Logistic propensity score of treatment given $S$ and the baseline covariates, by arm.\end{minipage}
+\end{figure}
+
+IPW reweights households by a logistic propensity score of treatment on $S$ and the baseline covariates, which cuts the normalized difference in $S$ from \nbenchSmdS{} to \nbenchSmdSw{} (Appendix Table \ref{tab:benchbal}). The doubly robust estimator adds outcome models for each arm to that propensity model. I run it with linear models (logistic propensity, OLS outcomes) and with gradient boosting for both. Linear DML partials $S$ and the covariates out of the outcome with Lasso and out of treatment with a logistic regression, and non-linear DML uses gradient boosting for both nuisances. All of these are cross-fitted over five village-grouped folds, and no household's nuisance predictions use its own data.
+
+\input{tables/tab_benchmark.tex}
+
+The naive difference in Table \ref{tab:benchmark} is \nbenchNaive, almost four times the benchmark of \ntauRCT. Every method that adjusts for $S$ removes most of the gap, and every interval covers the benchmark. IPW gives \nbenchIPW, doubly robust estimation \nbenchDR{} with boosting and \nbenchDRlin{} with linear models, linear DML \nbenchLDML{} and DoWhy \nbenchDoWhy. Non-linear DML comes closest at \nbenchNLDML. The two DML versions are within 0.02 of each other. That fits the prediction results, which showed that outcomes depend on baseline data almost linearly, and in that case a linear nuisance model already removes nearly all the bias that a flexible one removes. The intervals are about twice as wide as the benchmark's, and the causal forest's interval is too wide for its coverage to mean much. When $S$ and food consumption are hidden, the best method returns \nbenchBestHidden, about halfway back to the naive estimate. Doubly robust estimation protects against a wrong propensity or outcome model, but not against a selection variable neither model sees, which is why the heterogeneity results use the experimental sample, where the lottery takes care of selection.
+
+\subsection{Level 1: effects by baseline poverty}\label{sec:l1}
+Level 1 asks whether the poorest gained less by projecting the doubly robust scores on the poverty index. Table \ref{tab:l1} reports, for each outcome at endline 2, the effect in each within-country quintile, the gradient, the gradient holding household size fixed and a quadratic term. Figure \ref{fig:l1} plots the quintile effects.
+
+\input{tables/tab_l1.tex}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_l1.pdf}
+\caption{Effects by baseline poverty quintile, endline 2}\label{fig:l1}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} Experimental sample. Mean doubly robust score by within-country quintile of the poverty index with 95\% CIs. Dashed line: average effect.\end{minipage}
+\end{figure}
+
+Consumption and asset effects do not depend on baseline poverty. The consumption effect is \nqoneConsTwo{} SD in the poorest quintile and \nqfiveConsTwo{} in the least poor, and the gradient of \ngradConsTwo{} (SE \ngradConsTwoSE) is far from significant. A negative gradient would fit diminishing returns, or the poorest spending more of any extra income on consumption, but the data cannot separate it from zero. The asset gradient is \ngradAssetTwo, so the poorest kept and built up the transferred asset as much as anyone. The households at the bottom of the treated consumption distribution in \citet{banerjee2015} therefore probably include many that were not the poorest at baseline, such as those whose animals died (Appendix Figure \ref{fig:qte}).
+
+Income and financial inclusion look different, with the income effect rising from \nqoneIncrevTwo{} SD in the poorest quintile to \nqfiveIncrevTwo{} in the least poor, for a gradient of \ngradIncrevTwo{} (SE \ngradIncrevTwoSE, $q=\ngradIncrevTwoQ$). Financial inclusion rises from \nqoneFinTwo{} to \nqfiveFinTwo, a gradient of \ngradFinTwo{} ($q=\ngradFinTwoQ$). The least-poor households gained about three times as much income and financial inclusion as the poorest, in line with the raw dollar gaps in Figure \ref{fig:traj}, while food security is flat. No quadratic term is significant, so, as in Project 1, there is no hump.
+
+Table \ref{tab:effmod} checks whether the gradient comes from characteristics that go with poverty (Section \ref{sec:ident}). Holding household size fixed leaves the income and financial-inclusion gradients at \nemSizeIncrev{} and \nemSizeFin, so the gap is not the package being spread over more members. Adding household composition, the head's schooling, the respondent's age and physical and mental health leaves them at \nemCtrlIncrev{} and \nemCtrlFin, and an index built with consumption per equivalent adult changes nothing. The gradient is more sensitive to geography. With stratum fixed effects, households are compared only with others in the same village or group of villages, and the income gradient falls by a third to \nemStratIncrev{} (SE \nemStratIncrevSE) and loses significance. The financial-inclusion gradient falls to \nemStratFin{} (SE \nemStratFinSE). Part of the income gradient therefore reflects where less-poor households live, a location effect of the kind \citet{assaad2026} warn about. One round of income is noisy, so column (6) averages each household's two endline scores before comparing within strata. The gradients are then \nemAvgIncrev{} (SE \nemAvgIncrevSE) for income and \nemAvgFin{} (SE \nemAvgFinSE) for financial inclusion. Within strata the gradients are smaller but still significant, at 10 percent for income and 5 percent for financial inclusion
+
+\input{tables/tab_effmod.tex}
+
+A program that treated households from poorest to least poor would pick households with below-average income gains. The rank-weighted average treatment effect \citep{yadlowsky2025} averages, over every share of households treated, the gap between the effect among those treated first and the average effect. It is \nrateIncrev{} (SE \nrateIncrevSE) for income and \nrateFin{} for financial inclusion, and close to zero for consumption (Appendix Figure \ref{fig:toc}). Averaging income and financial inclusion over both endlines \citep{mckenzie2012} and combining them with the summary-index method of \citet{kling2007} gives a gradient of \nprecEconGrad{} (SE \nprecEconSE; Appendix Table \ref{tab:precision}).
+
+\subsection{Letting the data choose: meta-learners, DML, the causal forest and generic ML}\label{sec:meta}
+Level 1 only looks along the poverty index. Here I ask whether methods that may use any baseline variable find heterogeneity, and whether poverty is the dimension they pick. The S-, T-, X- and DR-learners, linear and non-linear DML and the causal forest run on the experimental sample with gradient-boosting base learners, village-grouped cross-fitting and the poverty index plus the 27 baseline variables as candidates. 
+
+\input{tables/tab_meta.tex}
+
+Every learner recovers the average effect, with mean predictions of \nmetaMinCons{} to \nmetaMaxCons{} SD for consumption and \nmetaMinIncrev{} to \nmetaMaxIncrev{} for income (Table \ref{tab:meta}). Every learner also predicts larger income effects in the least-poor tercile than in the poorest, and none does so for consumption. They disagree on how much heterogeneity there is (Figure \ref{fig:cate}, top). The T-learner, DR-learner and linear DML produce wide distributions of predicted effects, while the S-learner and the causal forest produce narrow ones. The T-learner subtracts two separately fitted outcome models and picks up the noise of both, and the S-learner can leave treatment out of most of its splits and understate heterogeneity. The calibration slope, from regressing the doubly robust scores on a learner's predictions, is small and insignificant for every learner, so most of the spread is noise. I prefer the causal forest because it targets the effect directly and splits honestly. Its income predictions correlate \nrhoCFPovIncrev{} with the poverty index, the index is its most important income variable, and its predicted income effect is \ncfPoorIncrev{} in the poorest tercile and \ncfRichIncrev{} in the least poor (Figure \ref{fig:cf}). For consumption its most important variable is transfer per person, and its predicted effects fall slightly with the index, so when predicting who gains, the forest ranks the index and transfer per person above the asset variables that led the tree in Section \ref{sec:index}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{fig_cate.pdf}\\[0.2em]
+\includegraphics[width=0.9\linewidth]{fig_gain.pdf}
+\caption{Predicted effects from the meta-learners, DML and the causal forest (top) and cumulative gain from targeting on them (bottom)}\label{fig:cate}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} Experimental sample, endline 2. Top: distributions of out-of-fold predicted effects. Bottom: households ranked by each learner's prediction; the curve is the sum of doubly robust scores among the top share divided by the sample size; dotted line: random targeting.\end{minipage}
+\end{figure}
+
+The gain curves in the bottom of Figure \ref{fig:cate} ask whether targeting on these predictions would help. For consumption, treating the half of households with the highest predicted effects from the causal forest captures \ngainCFCons{} SD per household in the sample, against \ngainRandCons{} with random targeting. For income the curves stay close to the random line. Since the curves reuse the households that produced the predictions, the generic test below is the formal check.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_cf.pdf}
+\caption{Causal forest on the experimental sample: effects by poverty quintile and variable importance}\label{fig:cf}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} (a)--(b) Points: mean doubly robust score by poverty quintile with 95\% CIs; squares: the forest's mean predicted effect in the same quintile. (c) Split-based importance averaged over the consumption and income forests.\end{minipage}
+\end{figure}
+
+Generic machine learning inference \citep{chernozhukov2018gates} trains the learners on one half of the villages and evaluates them on the other, repeated over \nnSplits{} random splits. The slope $\beta_2$ of the best linear predictor (BLP) equals 1 if the predicted variation in effects is right on average and 0 if it carries no information. Table \ref{tab:blp} finds no detectable heterogeneity in consumption, income or food security, but strong heterogeneity in assets ($\beta_2=\nhetAsset$, 90\% interval [\nhetAssetLo, \nhetAssetHi]) and financial inclusion (\nhetFin, $p=\nhetFinP$). The asset heterogeneity, also visible in the group effects of Appendix Table \ref{tab:gates} and Figure \ref{fig:gates}, lies between programs. When the predictions are compared only within country nothing is significant, and the least-affected asset group is mostly Honduras and Peru (Appendix Table \ref{tab:clan}). Many of the chickens transferred in Honduras died of disease \citep{banerjee2015}, a real difference in delivery that cannot drive the poverty gradients, which compare households within a country.
+
+\input{tables/tab_blp.tex}
+
+Because the agnostic test halves the sample, \citet{chernozhukov2018gates} recommend testing a theory-supplied dimension directly. Table \ref{tab:gates_pov} does this in the same split-sample framework. Households are grouped by their predicted untreated welfare, learned on the other half of the villages, so the grouping uses neither my index nor any choice I made in building it. The income effect is \nppOneIncrev{} in the poorest predicted quintile and \nppFiveIncrev{} in the least poor (difference $p=\nppDiffIncrevP$ under the conservative doubled rule),\footnote{The 2023 revision of \citet{chernozhukov2018gates} recommends median $p$-values without doubling, under which this $p$-value is about 0.05. I report the more conservative version.} and asset effects are flat. A poverty measure built entirely by machine learning, with inference that accounts for the data-driven choices, reproduces the income gradient of Level 1.
+
+\input{tables/tab_gates_pov.tex}
+\FloatBarrier
+
+\Oldsubsection{Level 2: does the poverty gradient widen over time?}\label{sec:l2}
+Of the four explanations in \citet{banerjee2015}, I test the poverty trap, which justifies the program's design and is the only one with a clear prediction about time. Under a poverty trap, households near an asset threshold will use the push to grow the herd and reinvest the income, whereas households far below it cannot sustain the push and end up selling or eating the asset. Effects that are similar when the program ends should then hold for the less poor and fade for the poorest, widening the gradient. Diminishing returns would narrow the gradient instead, and a one-off windfall would fade equally for everyone. 
+
+\input{tables/tab_l2.tex}
+
+For income, the gradient grows from \ngOneIncrev{} to \ngTwoIncrev{} (Table \ref{tab:l2}, Figure \ref{fig:l2}). The fitted effect at the 10th percentile of poverty falls from \nptenIncrevOne{} to \nptenIncrevTwo{} SD, while at the 90th percentile it only falls from \npninetyIncrevOne{} to \npninetyIncrevTwo. Financial inclusion follows the same pattern (\ngOneFin{} to \ngTwoFin). At endline 1 the poorest gained the most food security (gradient \ngOneFoodsec), perhaps because the stipend and the first returns from the asset went to food in the households that were shortest of it. A year after the program their gain had shrunk from \nptenFoodsecOne{} to \nptenFoodsecTwo{} SD while the least poor's grew from \npninetyFoodsecOne{} to \npninetyFoodsecTwo, a change in the gradient of \nchgFoodsec{} (SE \nchgFoodsecSE, $q=\nchgFoodsecQ$). Consumption and assets do not change (the endline-1 quintile effects are in Appendix Table \ref{tab:l1_end}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_l2.pdf}
+\caption{The poverty gradient at endline 1 and endline 2}\label{fig:l2}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} Households observed at both endlines. Lines: fitted effect as a linear function of the poverty index; points: quintile means of the doubly robust scores. Last panel: change in the gradient with 95\% CIs clustered at the unit of randomization.\end{minipage}
+\end{figure}
+
+All three changes go in the direction a trap predicts, but only the food-security change is significant, and the other two are about one standard error. Part of the income change is also mechanical. The endline-1 income spillover from Section \ref{sec:ident} falls mostly on control households in the poorest tercile (\nspillIncPoor{} SD, SE \nspillIncPoorSE, against \nspillIncRich{} in the least poor). This inflates the poorest's endline-1 income effect, although the difference between terciles is not significant (Appendix Table \ref{tab:spill}), and food security has no such spillover. Within strata the food-security change stays the same (\nchgSFoodsec, SE \nchgSFoodsecSE), while the income change disappears (\nchgSIncrev), so the widening in income may come from differences between villages.
+
+Because a trap works through the level of assets \citep{carter2006}, assets would be the direct test, and they show no threshold. If the poorest had been left below a threshold, they would have sold or eaten their livestock between the endlines and fallen behind. Instead the asset gradient is flat at both endlines, with a change of \nchgAsset{} (SE \nchgAssetSE). Following \citet{balboni2022}, I also instrument endline-1 assets with treatment interacted with country and poverty quintile. There is no relation between the asset level and later accumulation (\nassetDynIV, SE \nassetDynIVSE; Appendix Table \ref{tab:assetdyn}), although one year between rounds gives this test little power. Since the program targets the ultra-poor, all households could in principle sit below a threshold the package was too small to cross, but then asset effects would fade for everyone, and they are as large at endline 2 as at endline 1.
+
+Taken together, the results give no evidence of a threshold and only weak evidence of divergence. The widening is significant only for food security, and for income it disappears within villages. \citet{assaad2026} show that a single transfer size combined with differences in skills, land or market access can widen gaps without any threshold, which is the club-convergence case in \citet{carter2006}. The poorest kept the asset but may have lacked complementary inputs such as feed, working capital and access to savings and credit, which would explain why they earned less from it.
+
+\subsection{Cost-benefit by baseline poverty}\label{sec:cb}
+Table \ref{tab:cb} applies the authors' cost-benefit method to each poverty tercile. Household consumption effects in dollars are assumed to persist from year 3 on, discounted at 5 percent and compared with total costs per household. The benefit-cost ratio is \nbcPoor{} [\nbcPoorLo, \nbcPoorHi] in the poorest third, \nbcMid{} in the middle third, \nbcRich{} [\nbcRichLo, \nbcRichHi] in the least-poor third and \nbcAll{} overall. The low least-poor ratio comes from Honduras and Pakistan, where the authors also find the weakest consumption results, and machine-learned poverty groups give the same ordering (Appendix Table \ref{tab:cb_gates}). Without persistence beyond endline 2 no group breaks even, so the result depends on the persistence assumption, as in the original study. In consumption terms the point estimates favour targeting the poorest, but the intervals overlap and cannot rule out equal returns.
+
+\input{tables/tab_cb.tex}
+
+\subsection{Robustness}
+Lee bounds \citep{lee2009} trim a share of at most \nleeMaxTrim{} in any quintile, and they keep the poorest quintile's income effect between \nleeIncQoneLo{} and \nleeIncQoneHi{} and the least poor's between \nleeIncQfiveLo{} and \nleeIncQfiveHi{} (Table \ref{tab:lee}). Both effects stay positive. The two ranges overlap, so in the most extreme case attrition could close the gap between them, but that requires the few trimmed households to sit at opposite ends of the income distribution in the two quintiles. The income gradient is positive under every alternative ranking, including consumption alone (\naltConsInc) and the machine-learned index (\naltMLInc), and in four of the five countries (Tables \ref{tab:altidx} and \ref{tab:country}). In India both gradients are imprecise, and only the financial-inclusion one has the same sign (Table \ref{tab:india}). Among twelve other theory-motivated moderators, only transfer per person survives correction for multiple testing, and only for consumption (Table \ref{tab:theory}).
+
+%==========================================================================
+\section{Discussion}\label{sec:discussion}
+%==========================================================================
+\citet{banerjee2015} found smaller quantile effects at the bottom of the endline distributions and called this a puzzle. A quantile effect describes the households that started poorest only if treatment keeps households in the same rank order, so comparing it with effects by baseline poverty shows where that assumption fails. For consumption and assets the two approaches disagree. The baseline poorest gained as much as the least poor, so the smaller effects at the bottom of the endline distribution do not mean that the households who started poorest gained less. They reflect who ended up at the bottom after treatment, which likely includes households whose animals died. For income and financial inclusion the two approaches agree, and the households that were poorest at baseline really did gain about a third as much as the least poor. 
+
+The natural explanation for this income gap is a poverty trap, but the results do not show the asset threshold a trap requires. The poorest kept their assets, the asset gradient is flat at both endlines, and the only significant widening is in food security. That widening could also reflect the end of the consumption stipend, since the poorest had the largest food-security gain while the stipend was still being paid. This matches the recent evidence against a threshold, including \citet{assaad2026} and the Ethiopian site in \citet{barker2024}, where average effects do not grow over time. \citet{balboni2022} do find a threshold, which may reflect their eleven-year panel, much longer than the one year between endlines here. \citet{assaad2026} also argue that households on either side of that threshold live in different places, so part of it may be a difference between locations. Comparing households within the same stratum holds location fixed here, and within strata the asset gradient stays flat and the widening in income disappears (Tables \ref{tab:effmod} and \ref{tab:l2}). What separates the poorest in this sample is how much income they earn from the asset. They kept it and raised consumption but earned and saved less, which fits the complementary-input constraints in \citet{balboni2022} and the move from casual labour to livestock rearing in \citet{bandiera2017}.
+
+The data-driven methods recovered the average effect easily, but their household-level predictions were mostly noise, and the asset heterogeneity they found came from differences between programs. \citet{chowdhury2024} likewise find strong heterogeneity in asset gains and weak heterogeneity in consumption in the BRAC program, and \citet{assaad2026} report that machine learning picks out better-off households as the largest gainers, as the causal forest does here for income. More generally, in development RCTs of this size, causal machine learning is most useful for testing a dimension of heterogeneity that theory supplies, with doubly robust scores giving valid inference, and much less useful as an open search for who gains, as \citet{chernozhukov2018gates} recommend when theory gives the dimension.
+
+For policy, the results support continuing to reach the poorest. Their consumption benefit-cost ratio is at least as high as that of less-poor households, the opposite of the trade-off \citet{haushofer2025} find for cash transfers in Kenya. The income gap points to what the poorest may be missing. If it is working capital or access to savings and credit, a longer link to financial services after the stipend may help them more than a larger asset. Because this idea rests partly on an imprecise time pattern, it needs testing, for example by randomizing such a link across baseline poverty.
+
+%==========================================================================
+\section{Conclusion}\label{sec:conclusion}
+%==========================================================================
+This paper asked whether the Graduation program helped the poorest ultra-poor households less than slightly better-off ones, and whether that gap widened over time as a poverty trap would predict. Using a size-neutral poverty index and cross-fitted doubly robust scores, I find that the poorest households gained as much consumption and as many assets as the least poor but about a third as much income and financial inclusion. The gap widened after the program, but significantly only for food security, and the income widening disappears within villages. The asset effects show no threshold, which is consistent with the poorest keeping the asset but earning less from it, and in consumption terms the program is at least as cost-effective for them.
+
+The paper has limits that point to further work. The gradient shows which households gained less, but not that poverty caused the difference. The asset measure is an index and not a money value, and the follow-ups are only a year apart, which is a short window for the slow divergence a trap implies. Longer panels with asset values by baseline poverty, like the ten-year Indian follow-up of \citet{banerjee2021} and the seven-year Ethiopian follow-up of \citet{barker2024}, would make it possible to look for a threshold directly and to see whether the poorest's asset effects eventually fall behind. Income measured over more rounds would also show whether the smaller within-village gradient holds up.
+
+The results also have a limited reach. Every household was selected as ultra-poor, so the gradient compares the poorest of the ultra-poor with slightly better-off ultra-poor households and says little about the moderately poor. The gradients also vary across the five countries (Appendix Table \ref{tab:country}), so a targeting rule that works in one program may not carry over to another.
+
+The longer link to financial services suggested in Section \ref{sec:discussion} could be tested directly. A program could randomize an extended link to savings groups and credit after the stipend ends, or a second small transfer of working capital, across all levels of baseline poverty, and follow income, savings and assets over several years. If the income gap between the poorest and less-poor households closes in the arm that receives it, the constraint was complementary inputs. If it does not, the gap reflects differences between households that these inputs do not change.
+
+\clearpage
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+%==========================================================================
+\clearpage
+\section*{Feedback-Response Memo}
+\addcontentsline{toc}{section}{Response to Project 1 Feedback}
+\input{memo_body.tex}
+
+\clearpage
+\appendix
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\section{Additional Tables and Figures}
+
+\subsection*{A.1 Identification}
+\input{tables/tab_attrition.tex}
+\input{tables/tab_spill.tex}
+
+\subsection*{A.2 The poverty index}
+\input{tables/tab_val_conv.tex}
+\input{tables/tab_val_pred.tex}
+\input{tables/tab_val_known.tex}
+\input{tables/tab_val_robust.tex}
+\input{tables/tab_val_internal.tex}
+\input{tables/tab_val_class.tex}
+\input{tables/tab_index.tex}
+\input{tables/tab_weights.tex}
+
+\subsection*{A.3 Benchmark Exercise}
+\input{tables/tab_bench_balance.tex}
+
+\subsection*{A.4 Level 1}
+\input{tables/tab_l1_end.tex}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_qte_contrast.pdf}
+\caption{Quantile treatment effects versus effects by baseline poverty, endline 2}\label{fig:qte}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} Diamonds (dashed): quantile effects at the 10th, 25th, 50th, 75th and 90th percentile of the endline distribution (six countries, authors' specification). Points: effects by within-country quintile of the baseline poverty index (five countries) with 95\% CIs.\end{minipage}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.6\linewidth]{fig_toc.pdf}
+\caption{Targeting operator characteristic: treating households poorest first}\label{fig:toc}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} Experimental sample, endline 2. For each share $q$ of households treated poorest first, the curve is the mean doubly robust score among them minus the average effect. The RATE is the average height of the curve.\end{minipage}
+\end{figure}
+\input{tables/tab_precision.tex}
+
+\subsection*{A.5 Meta-learners and generic ML}
+
+\input{tables/tab_gates.tex}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_gates.pdf}
+\caption{Sorted group average treatment effects with 90\% joint bands}\label{fig:gates}
+\begin{minipage}{0.95\linewidth}\footnotesize \textit{Notes:} Medians over \nnSplits{} splits of the group effects by quintile of the best proxy for each outcome. Dashed line: average effect.\end{minipage}
+\end{figure}
+\input{tables/tab_clan.tex}
+
+\subsection*{A.6 Level 2, cost-benefit and robustness}
+\input{tables/tab_assetdyn.tex}
+\input{tables/tab_cb_gates.tex}
+\input{tables/tab_lee.tex}
+\input{tables/tab_altidx.tex}
+\input{tables/tab_country.tex}
+\input{tables/tab_india.tex}
+\input{tables/tab_theory.tex}
+
+%==========================================================================
+\end{document}

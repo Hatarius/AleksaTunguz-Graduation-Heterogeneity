@@ -1,0 +1,10 @@
+,Rank correlation with later welfare,,Rank correlation with,
+,Five countries,India,Household size,Equal-weight index
+Consumption per person only (Project 1),0.190,0.187,-0.26,0.57
+Equal-weight index (primary),0.375,0.324,0.10,1.00
+First principal component of the six components,0.377,--,0.09,0.99
+Learned weights (non-negative least squares),0.432,0.320,0.18,0.85
+ML proxy means test (ensemble),0.438,0.346,0.21,0.81
+,,,,
+Table: How well each poverty ranking predicts later welfare without the program,,,,
+"Notes: Untreated households. Rank correlation with later welfare: within-country Spearman correlation between the ranking (baseline data only) and the mean of the consumption, asset, food security and income indices over both endlines, averaged over countries, out of fold. India is a holdout: the learned rankings are trained on the five countries only. Household-size and index correlations are for all five-country households.",,,,

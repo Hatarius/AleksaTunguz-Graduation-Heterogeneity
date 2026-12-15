@@ -1,0 +1,19 @@
+,OLS,Ridge,Lasso
+Asset index,0.158,0.124,0.146
+Consumption pc,0.077,0.067,0.064
+Household assets,0.046,0.056,0.049
+Food security,0.036,0.036,0.035
+Self-rated economic status,0.031,0.031,0.029
+Agricultural income,0.028,0.028,0.025
+Paid labour income,-0.024,-0.023,-0.018
+Household size,0.025,0.024,0.013
+Livestock revenue,0.016,0.015,0.012
+Physical health (respondent),0.016,0.015,0.012
+Loans,0.011,0.011,0.008
+Consumption not recorded (flag),-0.012,-0.011,-0.007
+Variables kept (of 27),27,27,15
+Penalty lambda,--,142.1,0.0042
+Cross-validated MSE,0.2294,0.2293,0.2290
+,,,
+Table: Regularized regressions of later welfare on baseline variables (untreated households),,,
+"Notes: Untreated households, five countries (N=5,982). Predictors standardized, so coefficients are the change in later welfare (control SD) per one-SD change in the predictor; baseline variables are within-country percentiles. Twelve largest Lasso coefficients shown. Lasso lambda minimizes MSE in five-fold CV with folds grouped by village; Ridge lambda by efficient leave-one-out CV.",,,

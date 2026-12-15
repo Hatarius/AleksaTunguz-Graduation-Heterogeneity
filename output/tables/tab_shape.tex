@@ -1,0 +1,30 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Shape of the poverty gradient: hump tests and prioritizing the poorest (endline 2)}
+\label{tab:shape}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Quadratic in the poverty index} & \multicolumn{2}{c}{RATE, poorest first} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6} \\
+ & DR: squared term & LinearDML: squared term & LinearDML: linear term & AUTOC & $p$-value \\
+\midrule
+Consumption & $-$0.214 & $-$0.214 & $-$0.065 & 0.015 & 0.512 \\
+ & (0.359) & (0.356) & (0.090) & (0.023) &  \\
+Assets & 0.298 & 0.299 & 0.015 & 0.000 & 0.998 \\
+ & (0.353) & (0.335) & (0.085) & (0.019) &  \\
+Income and revenues & 0.166 & 0.111 & 0.286** & $-$0.064*** & 0.008 \\
+ & (0.419) & (0.427) & (0.113) & (0.024) &  \\
+Financial inclusion & 0.316 & 0.266 & 0.328*** & $-$0.066** & 0.012 \\
+ & (0.453) & (0.458) & (0.122) & (0.026) &  \\
+Food security & 0.342 & 0.380 & 0.060 & $-$0.013 & 0.578 \\
+ & (0.344) & (0.329) & (0.085) & (0.023) &  \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes:} Experimental sample, endline 2. DR: regression of the doubly robust scores on the centered index and its square. LinearDML: partially linear model whose effect is quadratic in the centered index, with gradient-boosting nuisances on all other baseline variables (five folds grouped by village). RATE: area under the targeting operator characteristic curve when households are ranked from poorest to least poor, i.e. the average over targeted shares $q$ of the effect among the poorest $q$ minus the ATE; negative values mean that prioritizing the poorest selects lower-effect households. RATE standard errors from 200 cluster-bootstrap replications with scores held fixed. * $p<0.10$, ** $p<0.05$, *** $p<0.01$.
+\end{minipage}
+\end{table}

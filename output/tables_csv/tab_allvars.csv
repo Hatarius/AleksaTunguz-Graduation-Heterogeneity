@@ -1,0 +1,22 @@
+,Consumption,,Assets,,Income and revenues,,Financial inclusion,,Food security,
+,Coef.,q,Coef.,q,Coef.,q,Coef.,q,Coef.,q
+Household size,-0.185*,0.37,0.145,0.50,0.029,0.95,0.203*,0.24,-0.064,0.99
+Transfer per person,0.266*** (q<0.10),0.08,0.050,0.85,-0.187*,0.18,-0.172,0.28,0.070,0.99
+Consumption pc,0.083,0.61,0.015,0.92,0.247**,0.13,0.238**,0.15,0.144,0.86
+Food consumption pc,0.090,0.60,0.059,0.84,0.220**,0.15,0.189*,0.24,0.143,0.86
+Asset index,-0.173*,0.37,0.096,0.81,0.257**,0.13,0.367*** (q<0.10),0.05,-0.022,0.99
+Productive assets,-0.108,0.60,0.009,0.93,0.231*,0.15,0.299**,0.15,-0.034,0.99
+Household assets,-0.088,0.60,0.156*,0.50,0.286**,0.13,0.394*** (q<0.10),0.03,0.064,0.99
+Food security,-0.059,0.69,0.183*,0.50,0.175,0.26,0.141,0.41,0.015,0.99
+Agricultural income,-0.105,0.60,-0.044,0.85,0.012,0.95,0.183,0.37,-0.001,0.99
+Business income,-0.187,0.60,0.055,0.85,0.015,0.95,0.446*,0.24,0.077,0.99
+Paid labour income,-0.021,0.84,-0.164*,0.50,-0.075,0.86,0.094,0.69,0.096,0.99
+Livestock revenue,-0.125,0.60,-0.104,0.81,0.082,0.86,0.086,0.75,0.002,0.99
+Savings,-0.075,0.69,-0.180,0.81,0.447**,0.13,0.073,0.86,0.049,0.99
+Loans,0.068,0.69,-0.104,0.81,-0.033,0.95,-0.100,0.69,0.057,0.99
+Self-rated economic status,0.087,0.69,-0.042,0.85,0.112,0.74,0.013,0.94,0.028,0.99
+Physical health (respondent),-0.151,0.51,-0.027,0.85,-0.014,0.95,0.013,0.94,-0.079,0.99
+Mental health (respondent),0.041,0.75,-0.070,0.84,0.146,0.47,0.163,0.41,-0.024,0.99
+,,,,,,,,,,
+"Table: All baseline variables as moderators (exploratory, endline 2)",,,,,,,,,,
+"Notes: As Table reftab:theory, for every continuous baseline variable in the heterogeneity analysis. q: Benjamini--Hochberg across all variables for that outcome.  (q<0.10) q<0.10.",,,,,,,,,,

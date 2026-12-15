@@ -1,0 +1,14 @@
+,Elastic net,Boosting,Random forest,Neural net,Causal forest,Best
+Consumption,0.0023,0.0016,0.0027,0.0012,0.0037,Causal forest
+,0.0181,0.0161,0.0171,0.0157,0.0190,Causal forest
+Assets,0.0127,0.0155,0.0218,0.0183,0.0221,Causal forest
+,0.0463,0.0537,0.0595,0.0543,0.0619,Causal forest
+Income and revenues,0.0021,0.0025,0.0009,0.0012,0.0014,Boosting
+,0.0526,0.0533,0.0509,0.0555,0.0536,Neural net
+Financial inclusion,0.0070,0.0078,0.0244,0.0283,0.0188,Neural net
+,0.0607,0.0623,0.0754,0.0827,0.0717,Neural net
+Food security,0.0007,0.0015,0.0013,0.0007,0.0008,Boosting
+,0.0113,0.0119,0.0110,0.0116,0.0108,Boosting
+,,,,,,
+Table: Comparing the ML proxies: share of effect variation each captures (endline 2),,,,,,
+"Notes: Medians over 100 splits. First row per outcome: Lambda=hatbeta_2^2,mathrmVar(S) (BLP criterion); second row: barLambda=frac15sum_khatgamma_k^2 (GATES criterion). Larger is better. Elastic net, boosting, random forest and the neural net form S as the difference between models fit to treated and to control households in the auxiliary half; the causal forest is an honest generalized random forest. Results below use the method with the largest Lambda.",,,,,,

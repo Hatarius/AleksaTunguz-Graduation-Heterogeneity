@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Predicting later welfare of untreated households from baseline data}
+\label{tab:pred}
+\begin{threeparttable}
+\begin{tabular}{lrrrr}
+\toprule
+ & MSE & $R^2$ & Rank correlation, five countries & Rank correlation, India \\
+\midrule
+OLS & 0.2292 & 0.198 & 0.433 & 0.341 \\
+Lasso & 0.2279 & 0.202 & 0.439 & 0.337 \\
+Ridge & 0.2290 & 0.198 & 0.433 & 0.344 \\
+Pruned tree & 0.2388 & 0.164 & 0.382 & 0.265 \\
+Bagging & 0.2262 & 0.208 & 0.429 & 0.339 \\
+Random forest & 0.2256 & 0.210 & 0.432 & 0.331 \\
+Boosting & 0.2273 & 0.204 & 0.425 & 0.328 \\
+Neural net & 0.2295 & 0.196 & 0.424 & 0.353 \\
+Ensemble & 0.2249 & 0.213 & 0.438 & 0.346 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Untreated households in the five countries ($N=5,982$). Target: mean of the consumption, asset, food-security and income indices over both endlines. MSE and $R^2$ are out of fold (five village-grouped folds). Rank correlation: within-country Spearman correlation with the target; India is never used for training. The ensemble averages Lasso, Ridge, random forest, boosting and the neural net.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

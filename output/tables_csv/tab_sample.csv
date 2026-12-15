@@ -1,0 +1,13 @@
+,Ethiopia,Ghana,Honduras,Pakistan,Peru,All
+Households,925,"2,606","2,403","1,299","2,284","9,517"
+Share treated,0.50,0.26,0.33,0.51,0.34,0.35
+In randomized strata (experimental sample),1.00,0.50,0.67,1.00,0.67,0.70
+Household size,5.0,7.2,5.9,5.9,5.3,6.0
+Baseline consumption pc (USD/month),47.5,54.0,46.3,132.6,99.5,72.2
+Index components observed,5.0,5.0,5.9,4.9,4.7,5.1
+Package value (USD),"1,228",680,724,"2,048","1,095","1,031"
+"Control consumption pc, endline 2",40.4,30.4,76.8,85.1,155.6,78.4
+Surveyed at endline 2,0.98,0.94,0.93,0.79,0.89,0.91
+,,,,,,
+Table: Sample and baseline characteristics by country,,,,,,
+"Notes: Five-country sample (India is held out). Consumption is per person per month in 2014 USD PPP. Index components observed: number of the six poverty-index components measured at baseline (savings were not collected in Ethiopia and Pakistan, self-rated economic status not in Ghana and Peru). Package value is the direct cost of the asset and consumption stipend per household from the authors' cost-benefit workbook. The experimental sample is households in strata where treatment was assigned at the household level with both arms present; the rest are controls in pure-control villages.",,,,,,

@@ -1,0 +1,25 @@
+\noindent Comments on Project 1 are grouped by section, each followed by what I changed.
+
+\smallskip\noindent\textbf{Introduction}
+
+\noindent\textit{1. Explain what the graduation program is, ask one answerable economic question, say what I add, and give an outline instead of a list of contributions.} The introduction now describes the package, its cost and why it is given once; asks whether the households that were poorest at baseline gain less and whether that gap grows after the program ends; states the gap in the literature (quantile effects do not identify effects on the baseline poorest, and the trap's prediction about time is untested in this trial); and ends with a summary of findings and an outline.
+
+\smallskip\noindent\textbf{Data}
+
+\noindent\textit{2. Add descriptives on shares treated and villages, and explain when each survey was run, cross-country differences, any midline survey and attrition.} New Table \ref{tab:sites} and Figure \ref{fig:map} give, for each site, households, villages, the randomization design, the share treated, the share of controls in pure-control villages, the package, the months between baseline, transfer and both endlines, and response rates. Section 2.1 notes that there was no midline survey.
+
+\noindent\textit{3. Add a table of all outcomes and covariates by treatment status and survey round, possibly with the balance test.} New Table \ref{tab:desc} reports every outcome by arm in all three rounds, the baseline covariates, normalized differences, the joint balance test and response rates.
+
+\smallskip\noindent\textbf{Identification}
+
+\noindent\textit{4. Report the regression coefficient for attrition.} Section 3.1 reports the within-stratum difference in response between arms (\nrespDiff, SE \nrespDiffSE) and the largest difference in any poverty quintile.
+
+\noindent\textit{5. Ability and motivation are household-level and not absorbed by stratum fixed effects; separate the two levels in the DAG.} Figure \ref{fig:dag} puts stratum and household variables in separate boxes, and Section 3.1 explains that unobserved household traits do not affect the average effect but do limit how the poverty gradient can be read.
+
+\smallskip\noindent\textbf{Results}
+
+\noindent\textit{6. Slow down and explain the models and how they fit together.} Section 3.3 explains the doubly robust score, the known propensity, cross-fitting and what the gradient measures. Each results subsection opens with the question it answers, and Section 4.5 explains how the data-driven learners relate to Level 1 and the Benchmark Exercise.
+
+\smallskip\noindent\textbf{Office hours}
+
+\noindent\textit{7. Find a better measure of poverty than consumption, and use the six validity measures to check it.} Section 3.2 replaces consumption per person, which mostly sorted households by size (rank correlation \nrhoConsSize), with an index of six baseline components ranked within country that is nearly unrelated to size (\nrhoPovSize). Table \ref{tab:validity} reports all six validity checks for the index and five alternatives, and Section 4.2 discusses where it does well and where it does not.

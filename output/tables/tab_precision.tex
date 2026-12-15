@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Sharpening the poverty gradient: averaging endlines and combining income and financial inclusion}
+\label{tab:precision}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+ & Outcome definition & Q1 (poorest) & Q5 (least poor) & Gradient & SE & $t$ & Gradient given size & $N$ \\
+\midrule
+Income and revenues & Endline 2 (main) & 0.109 & 0.333 & 0.274** & (0.113) & 2.43 & 0.270** & 6,018 \\
+ & Mean of endlines & 0.192 & 0.380 & 0.234** & (0.092) & 2.55 & 0.235** & 6,448 \\
+Financial inclusion & Endline 2 (main) & 0.100 & 0.348 & 0.307** & (0.125) & 2.46 & 0.297** & 6,000 \\
+ & Mean of endlines & 0.194 & 0.435 & 0.272*** & (0.092) & 2.94 & 0.286*** & 6,434 \\
+Combined index & Endline 2 & 0.134 & 0.454 & 0.393*** & (0.122) & 3.23 & 0.378*** & 6,018 \\
+ & Mean of endlines & 0.248 & 0.539 & 0.354*** & (0.097) & 3.67 & 0.361*** & 6,448 \\
+\midrule
+Combined index & Mean of endlines, ANCOVA with stratum fixed effects & & & 0.335*** & (0.093) & 3.60 & & 6,448 \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes:} Experimental sample. Effects from doubly robust scores as in Table \ref{tab:l1}; gradient: effect for the least-poor minus the poorest household on the equal-weight index. "Mean of endlines" averages each household's standardized outcome over the endlines observed. Combined index: mean of the income and financial-inclusion indices, re-standardized against the control group within country and round. Last row: regression of the outcome on treatment, treatment times the centered index, the index, the baseline outcome, baseline covariates and stratum fixed effects. Standard errors clustered at the unit of randomization. * $p<0.10$, ** $p<0.05$, *** $p<0.01$.
+\end{minipage}
+\end{table}

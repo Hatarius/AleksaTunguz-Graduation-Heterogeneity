@@ -1,0 +1,15 @@
+,Q1 (poorest predicted),Q2,Q3,Q4,Q5 (least poor),Q5 - Q1
+Consumption,0.137,0.158*,0.117,0.088,0.015,-0.120
+,"(-0.006, 0.282)","(0.001, 0.312)","(-0.038, 0.272)","(-0.079, 0.256)","(-0.163, 0.208)","(-0.352, 0.119)"
+Assets,0.168**,0.190***,0.169**,0.179**,0.227*,0.055
+,"(0.043, 0.294)","(0.069, 0.315)","(0.026, 0.305)","(0.021, 0.328)","(0.011, 0.438)","(-0.179, 0.304)"
+Income and revenues,0.054,0.204**,0.196**,0.249***,0.358**,0.286*
+,"(-0.093, 0.200)","(0.036, 0.381)","(0.039, 0.354)","(0.077, 0.429)","(0.108, 0.604)","(0.002, 0.569)"
+Financial inclusion,0.125,0.133,0.148,0.242*,0.388**,0.266
+,"(-0.007, 0.261)","(-0.031, 0.297)","(-0.033, 0.339)","(0.013, 0.476)","(0.101, 0.680)","(-0.055, 0.576)"
+Food security,0.097,0.068,0.059,0.081,0.107,0.018
+,"(-0.075, 0.263)","(-0.089, 0.228)","(-0.092, 0.205)","(-0.063, 0.226)","(-0.036, 0.253)","(-0.203, 0.236)"
+Mean equal-weight index in the group,0.19,0.35,0.50,0.66,0.82,
+,,,,,,
+"Table: Group effects by ML-predicted poverty (predicted untreated welfare quintile, endline 2)",,,,,,
+"Notes: Experimental sample, 100 village splits. In each split, boosting trained on control households in one half predicts later welfare from baseline variables; households in the other half are grouped by quintile of the prediction within country. Medians over splits, 90% intervals in parentheses. * p<0.10, ** p<0.05, *** p<0.01.",,,,,,

@@ -1,0 +1,30 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Effects by baseline poverty, endline 2}
+\label{tab:l1}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+ & & \multicolumn{5}{c}{Effect by poverty quintile} & \multicolumn{2}{c}{Gradient} & Gradient & Quadratic &  \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-9} \\
+ & ATE & Q1 (poorest) & Q2 & Q3 & Q4 & Q5 & Estimate & $q$-value & given size & term & $N$ \\
+\midrule
+Consumption & 0.104*** & 0.115 & 0.123 & 0.174 & 0.048 & 0.060 & $-$0.089 & 0.397 & $-$0.067 & $-$0.214 & 6,008 \\
+ & (0.026) & (0.050) & (0.055) & (0.062) & (0.062) & (0.064) & (0.089) & & (0.091) & (0.359) &  \\
+Assets & 0.183*** & 0.178 & 0.204 & 0.225 & 0.067 & 0.239 & 0.007 & 0.899 & $-$0.003 & 0.298 & 6,017 \\
+ & (0.025) & (0.044) & (0.041) & (0.061) & (0.057) & (0.068) & (0.089) & & (0.088) & (0.353) &  \\
+Income and revenues & 0.209*** & 0.109 & 0.145 & 0.225 & 0.222 & 0.333 & 0.274** & 0.040 & 0.270** & 0.166 & 6,018 \\
+ & (0.030) & (0.054) & (0.067) & (0.058) & (0.058) & (0.092) & (0.113) & & (0.113) & (0.419) &  \\
+Financial inclusion & 0.208*** & 0.100 & 0.132 & 0.193 & 0.257 & 0.348 & 0.307** & 0.040 & 0.297** & 0.316 & 6,000 \\
+ & (0.034) & (0.039) & (0.062) & (0.056) & (0.097) & (0.104) & (0.125) & & (0.124) & (0.453) &  \\
+Food security & 0.076*** & 0.082 & 0.031 & 0.047 & 0.104 & 0.112 & 0.077 & 0.397 & 0.084 & 0.342 & 6,006 \\
+ & (0.025) & (0.062) & (0.057) & (0.056) & (0.052) & (0.051) & (0.088) & & (0.088) & (0.344) &  \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes:} Experimental sample, outcomes in control SD. Means of cross-fitted doubly robust scores by within-country quintile of the poverty index. Gradient: coefficient from regressing the scores on the index (0 poorest, 1 least poor), i.e. least poor minus poorest. "Given size" adds log household size. $q$-values: Anderson sharpened across the five outcomes. Standard errors clustered at the unit of randomization. * $p<0.10$, ** $p<0.05$, *** $p<0.01$.
+\end{minipage}
+\end{table}

@@ -1,0 +1,13 @@
+# Tested with Python 3.13. Install with:  pip install -r requirements.txt
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+statsmodels==0.15.0
+econml==0.17.0
+dowhy==0.14
+networkx==3.7
+matplotlib==3.11.2
+joblib==1.6.0
+openpyxl==3.1.5
+basemap>=2.0

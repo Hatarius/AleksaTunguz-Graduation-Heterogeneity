@@ -1,0 +1,35 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Six validity checks of the baseline poverty index}
+\label{tab:validity}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & Consumption & Assets & Equal-weight & Principal & Learned & ML proxy \\
+ & only & only & (primary) & component & weights & means test \\
+\midrule
+\multicolumn{7}{l}{\textit{1. Correlation with other measures of welfare}} \\
+\quad Peru poverty scorecard (higher) & 0.30 & $-$0.06 & 0.14 & 0.13 & 0.05 & 0.06 \\
+\quad Respondent health (higher) & 0.01 & 0.05 & 0.11 & 0.11 & 0.08 & 0.13 \\
+\quad Household size (near 0) & $-$0.27 & 0.31 & 0.10 & 0.09 & 0.19 & 0.22 \\
+\multicolumn{7}{l}{\textit{2. Predicts who stays poor without the program}} \\
+\quad AUC, five countries (higher) & 0.60 & 0.71 & 0.69 & 0.69 & 0.73 & 0.73 \\
+\quad AUC, India holdout (higher) & 0.57 & 0.63 & 0.65 & -- & 0.67 & 0.68 \\
+\multicolumn{7}{l}{\textit{3. Separates groups that should, and should not, differ}} \\
+\quad Unschooled head ranked poorer (above 0.5) & 0.54 & 0.54 & 0.57 & 0.57 & 0.56 & 0.57 \\
+\quad Placebo split (0.5) & 0.50 & 0.50 & 0.50 & 0.50 & 0.50 & 0.50 \\
+\multicolumn{7}{l}{\textit{4. Robust to the choice of weights}} \\
+\quad Random weights, 5th pct. of rank corr. (higher) & -- & -- & 0.75 & -- & -- & -- \\
+\multicolumn{7}{l}{\textit{5. Components hang together}} \\
+\quad Cronbach's $\alpha$ across countries & -- & -- & 0.41--0.58 & -- & -- & -- \\
+\multicolumn{7}{l}{\textit{6. Classifies the persistently poor}} \\
+\quad Exclusion error, 40\% headcount (lower) & 0.48 & 0.41 & 0.42 & 0.41 & 0.38 & 0.37 \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes:} Five-country sample unless stated. Each column ranks households a different way (higher = less poor); the target value for each row is in parentheses. Persistent poverty: bottom 40\% of later welfare among untreated households. Checks 4 and 5 apply to the equal-weight index only. Details in Appendix Tables \ref{tab:val_conv}--\ref{tab:val_class}.
+\end{minipage}
+\end{table}

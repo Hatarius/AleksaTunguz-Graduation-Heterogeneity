@@ -1,0 +1,31 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Index validity, check 4: robustness of the ranking to construction choices}
+\label{tab:val_robust}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrr}
+\toprule
+ & Rank correlation with primary index & Share changing poor status \\
+\midrule
+Random weights (1,000 Dirichlet draws): median & 0.876 & 0.150 \\
+Random weights: 5th percentile of $\rho$, 95th of flips & 0.754 & 0.216 \\
+\midrule
+z-scores of raw components & 0.955 & 0.079 \\
+Min-max scaling of raw components & 0.910 & 0.126 \\
+First principal component & 0.990 & 0.040 \\
+Learned weights & 0.859 & 0.165 \\
+Drop consumption per person & 0.933 & 0.119 \\
+Drop asset index & 0.934 & 0.116 \\
+Drop food security & 0.943 & 0.106 \\
+Drop total income & 0.931 & 0.117 \\
+Drop savings & 0.981 & 0.047 \\
+Drop self-rated economic status & 0.970 & 0.049 \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes:} Five-country sample. Each alternative is ranked within country and compared with the equal-weight index: rank correlation (within-country Spearman, averaged) and the share of households that move into or out of the bottom 40\% within country. Random weights are drawn from a flat Dirichlet distribution over the components measured in each country. Even two unrelated rankings would move about 48\% of households across a 40\% cutoff, so flip shares should be read against that.
+\end{minipage}
+\end{table}

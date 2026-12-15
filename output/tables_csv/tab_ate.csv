@@ -1,0 +1,18 @@
+,Endline 1,,,,,Endline 2,,,,
+,Published,Six,Five,,Within,Published,Six,Five,,Within
+,,countries,countries,N,R^2,,countries,countries,N,R^2
+Consumption,0.122,0.122***,0.100***,"8,872",0.11,0.120,0.120***,0.105***,"8,616",0.06
+,,(0.023),(0.024),,,,(0.024),(0.026),,
+Assets,0.258,0.258***,0.209***,"8,903",0.16,0.249,0.249***,0.184***,"8,629",0.14
+,,(0.023),(0.023),,,,(0.024),(0.024),,
+Income and revenues,0.383,0.383***,0.355***,"8,968",0.05,0.273,0.273***,0.219***,"8,628",0.04
+,,(0.035),(0.037),,,,(0.028),(0.029),,
+Financial inclusion,0.367,0.378***,0.399***,"8,898",0.04,0.212,0.213***,0.212***,"8,603",0.02
+,,(0.029),(0.029),,,,(0.030),(0.033),,
+Food security,0.107,0.107***,0.091***,"8,798",0.04,0.113,0.113***,0.089***,"8,609",0.04
+,,(0.021),(0.023),,,,(0.021),(0.023),,
+"Consumption, experimental sample",,,,,,,,0.104***,"6,008",
+,,,,,,,,(0.026),,
+,,,,,,,,,,
+"Table: Average effects of the Graduation program: replication of Banerjee et al. (2015, Table 3)",,,,,,,,,,
+"Notes: Effects in control SD; standard errors clustered at the unit of randomization. ANCOVA with the baseline outcome, the authors' controls and stratum fixed effects. ""Published"": the authors' Table 3; ""Six countries"": their specification rerun; ""Five countries"": India dropped. Last row: the same regression on the experimental sample (no pure-control villages), the benchmark hattau_RCT. * p<0.10, ** p<0.05, *** p<0.01.",,,,,,,,,,

@@ -1,0 +1,33 @@
+,Consumption,Assets,Income and revenues,Financial inclusion,Food security
+Nutrition trap,,,,,
+Food security,-0.059,0.183*,0.175,0.141,0.015
+,(0.094),(0.097),(0.113),(0.121),(0.096)
+Food consumption pc,0.090,0.059,0.220**,0.189*,0.143
+,(0.097),(0.086),(0.109),(0.115),(0.087)
+Physical health (respondent),-0.151,-0.027,-0.014,0.013,-0.079
+,(0.098),(0.087),(0.102),(0.108),(0.089)
+Credit trap,,,,,
+Savings,-0.075,-0.180,0.447**,0.073,0.049
+,(0.148),(0.154),(0.200),(0.234),(0.148)
+Loans,0.068,-0.104,-0.033,-0.100,0.057
+,(0.133),(0.119),(0.152),(0.146),(0.122)
+Productivity,,,,,
+Livestock revenue,-0.125,-0.104,0.082,0.086,0.002
+,(0.118),(0.108),(0.158),(0.171),(0.115)
+Business income,-0.187,0.055,0.015,0.446*,0.077
+,(0.155),(0.154),(0.257),(0.263),(0.157)
+Productive assets,-0.108,0.009,0.231*,0.299**,-0.034
+,(0.098),(0.108),(0.120),(0.142),(0.091)
+Psychological,,,,,
+Mental health (respondent),0.041,-0.070,0.146,0.163,-0.024
+,(0.107),(0.095),(0.127),(0.147),(0.102)
+Self-rated economic status,0.087,-0.042,0.112,0.013,0.028
+,(0.126),(0.115),(0.144),(0.160),(0.123)
+Push size,,,,,
+Household size (rank within country),-0.185*,0.145,0.029,0.203*,-0.064
+,(0.096),(0.092),(0.107),(0.122),(0.087)
+Transfer per person (pooled rank),0.266*** (q<0.10),0.050,-0.187*,-0.172,0.070
+,(0.094),(0.087),(0.104),(0.114),(0.087)
+,,,,,
+Table: Theory-driven candidates: does the effect vary with each baseline variable? (endline 2),,,,,
+"Notes: Experimental sample. Each cell regresses the doubly robust scores on one baseline variable, expressed as a within-country percentile and centered (with a missing flag where needed), so the coefficient is the effect for the top minus the bottom of that variable. Standard errors clustered at the unit of randomization. * p<0.10, ** p<0.05, *** p<0.01 (unadjusted);  (q<0.10) Benjamini--Hochberg q<0.10 across the twelve candidates for that outcome.",,,,,

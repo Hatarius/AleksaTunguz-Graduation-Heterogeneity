@@ -1,0 +1,20 @@
+# data (download from the replication package; see README)
+data/
+
+# environment and caches
+.venv/
+__pycache__/
+
+# rebuilt on every run
+output/intermediate/
+output/logs/
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

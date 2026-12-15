@@ -1,0 +1,22 @@
+,Consumption (causal forest),,,Income and revenues (boosting),,
+,Least affected,Most affected,Difference,Least affected,Most affected,Difference
+Poverty index (0 = poorest),0.63,0.43,-0.211***,0.48,0.64,0.163***
+Household size,6.97,4.12,-2.897***,6.25,6.49,0.277***
+Consumption pc,0.48,0.58,0.110***,0.47,0.60,0.132***
+Asset index,0.66,0.38,-0.294***,0.49,0.64,0.144***
+Food security,0.56,0.48,-0.069***,0.47,0.56,0.090***
+Total income,0.60,0.40,-0.209***,0.54,0.54,0.001***
+Savings,0.52,0.49,-0.029***,0.48,0.55,0.063***
+Loans,0.50,0.50,0.005***,0.51,0.53,0.015**
+Livestock revenue,0.57,0.45,-0.117***,0.51,0.55,0.036***
+Business income,0.51,0.49,-0.021**,0.51,0.50,-0.001
+Paid labour income,0.55,0.47,-0.080***,0.53,0.51,-0.020**
+Physical health (respondent),0.56,0.45,-0.109***,0.51,0.50,-0.011
+Mental health (respondent),0.53,0.49,-0.032***,0.49,0.52,0.038**
+Share Ghana,0.14,0.11,-0.026***,0.13,0.30,0.165***
+Share Honduras,0.42,0.05,-0.370***,0.23,0.30,0.075***
+Share Pakistan,0.09,0.31,0.215***,0.18,0.11,-0.066***
+Share Peru,0.26,0.18,-0.079***,0.32,0.14,-0.167***
+,,,,,,
+Table: Classification analysis for consumption and income (endline 2),,,,,,
+"Notes: Consumption and income, where the BLP does not detect heterogeneity; shown for completeness. Bottom and top quintile of the effect proxy in the main half; medians over splits. Baseline variables are within-country percentiles unless stated. Differences from regressions with standard errors clustered at the randomization unit; adjusted p-values: * p<0.10, ** p<0.05, *** p<0.01. Ethiopia is the omitted country.",,,,,,

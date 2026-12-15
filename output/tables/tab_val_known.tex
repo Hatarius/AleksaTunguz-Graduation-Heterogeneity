@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Index validity, check 3: groups that must (and must not) differ}
+\label{tab:val_known}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcrrrrrrr}
+\toprule
+ & Must differ & Consumption only & Asset index only & Equal-weight (primary) & Principal component & Learned weights & ML proxy means test & $N$ \\
+\midrule
+PPI below the Peru median & Yes & 0.53 / 0.65 & $-$0.10 / 0.47 & 0.22 / 0.56 & 0.22 / 0.56 & 0.08 / 0.52 & 0.10 / 0.53 & 2,051 \\
+Head without formal education & Yes & 0.15 / 0.54 & 0.14 / 0.54 & 0.25 / 0.57 & 0.25 / 0.57 & 0.21 / 0.56 & 0.25 / 0.57 & 4,480 \\
+No phone (Honduras) & Yes & 0.56 / 0.65 & 0.74 / 0.70 & 0.69 / 0.69 & 0.69 / 0.69 & 0.85 / 0.72 & 0.92 / 0.74 & 2,376 \\
+Bottom third of land area (Ghana) & Yes & 0.24 / 0.57 & 0.68 / 0.69 & 0.78 / 0.71 & 0.73 / 0.70 & 0.73 / 0.70 & 0.80 / 0.72 & 2,606 \\
+Placebo: odd household ID & No & $-$0.00 / 0.50 & 0.00 / 0.50 & 0.00 / 0.50 & 0.00 / 0.50 & 0.01 / 0.50 & 0.01 / 0.50 & 9,517 \\
+Assigned to treatment & No & 0.02 / 0.50 & $-$0.01 / 0.50 & $-$0.01 / 0.50 & $-$0.00 / 0.50 & $-$0.01 / 0.50 & $-$0.01 / 0.50 & 9,517 \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes:} Each cell: Cohen's $d$ / probability of superiority (the chance that a randomly drawn household outside the group ranks as less poor than one inside it; 0.5 = no difference). Groups are defined from variables that are not index components and are measured only in the country named. The placebo and the randomized treatment arm should show $d\approx0$ and 0.5.
+\end{minipage}
+\end{table}

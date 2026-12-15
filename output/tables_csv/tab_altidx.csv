@@ -1,0 +1,15 @@
+,Equal-weight,Consumption,Principal,Learned,ML proxy,"ML proxy,",Mean of
+,index,pc only,component,weights,means test,given size,endlines
+Consumption,-0.089,0.083,-0.079,-0.125,-0.107,-0.064,-0.053
+,(0.089),(0.098),(0.089),(0.092),(0.091),(0.097),(0.071)
+Assets,0.007,0.015,0.036,0.086,0.124,0.106,-0.012
+,(0.089),(0.088),(0.088),(0.095),(0.096),(0.094),(0.076)
+Income and revenues,0.274**,0.247**,0.290***,0.298***,0.329***,0.328***,0.234**
+,(0.113),(0.109),(0.112),(0.115),(0.117),(0.118),(0.092)
+Financial inclusion,0.307**,0.239**,0.307**,0.366***,0.406***,0.393***,0.272***
+,(0.125),(0.113),(0.122),(0.126),(0.126),(0.124),(0.092)
+Food security,0.077,0.144,0.071,0.037,0.056,0.070,-0.036
+,(0.088),(0.087),(0.087),(0.088),(0.088),(0.089),(0.069)
+,,,,,,,
+Table: The poverty gradient under alternative rankings and outcome definitions (endline 2),,,,,,,
+"Notes: Experimental sample. Each cell regresses the doubly robust scores on a within-country poverty ranking (0 poorest, 1 least poor): the coefficient is the effect for the least-poor minus the poorest household. ""Consumption pc only"" is the Project 1 measure. Learned rankings are cross-fitted on untreated households (Table reftab:index). ""Given size"" adds log household size. The last column uses the mean of whichever endlines are observed. Standard errors clustered at the unit of randomization. * p<0.10, ** p<0.05, *** p<0.01.",,,,,,,

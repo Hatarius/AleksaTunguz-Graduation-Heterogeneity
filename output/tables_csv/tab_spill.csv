@@ -1,0 +1,10 @@
+,Endline 1,,,,Endline 2,,,,
+,Difference,SE,times index,SE,Difference,SE,times index,SE,N
+Consumption,0.030,(0.032),-0.168,(0.117),0.006,(0.032),0.023,(0.107),"4,622"
+Assets,-0.018,(0.033),0.258**,(0.106),-0.034,(0.033),0.162,(0.102),"4,624"
+Income and revenues,-0.094***,(0.036),-0.063,(0.116),-0.017,(0.029),0.091,(0.107),"4,621"
+Financial inclusion,0.017,(0.032),0.047,(0.133),0.025,(0.031),0.220*,(0.126),"4,610"
+Food security,-0.050,(0.044),0.075,(0.122),-0.014,(0.050),0.121,(0.135),"4,610"
+,,,,,,,,,
+Table: Spillovers: control households in treatment villages versus pure-control villages,,,,,,,,,
+"Notes: Ghana, Honduras and Peru, control households only. ``Difference' regresses the outcome index on an indicator for living in a treatment village, with country dummies and the baseline outcome. ``times index' adds the poverty index (centered) and its interaction with that indicator; a negative value means the spillover is larger for poorer households. Standard errors clustered by village. * p<0.10, ** p<0.05, *** p<0.01.",,,,,,,,,

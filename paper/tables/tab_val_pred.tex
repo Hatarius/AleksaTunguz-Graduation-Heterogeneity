@@ -1,0 +1,31 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Index validity, check 2: predicting persistent poverty without the program}
+\label{tab:val_pred}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrr}
+\toprule
+ & Ranking & AUC, five countries (SD across folds) & AUC with consumption added & AUC in India \\
+\midrule
+Persistently poor: later welfare & Consumption only & 0.604 (0.009) & 0.604 & 0.572 \\
+ & Asset index only & 0.707 (0.011) & 0.719 & 0.630 \\
+ & Equal-weight (primary) & 0.693 (0.018) & 0.692 & 0.651 \\
+ & Principal component & 0.695 (0.019) & 0.695 & -- \\
+ & Learned weights & 0.725 (0.011) & 0.725 & 0.666 \\
+ & ML proxy means test & 0.731 (0.010) & 0.731 & 0.676 \\
+\addlinespace
+Persistently poor: later consumption & Consumption only & 0.649 (0.012) & 0.649 & 0.697 \\
+ & Asset index only & 0.559 (0.007) & 0.653 & 0.510 \\
+ & Equal-weight (primary) & 0.617 (0.010) & 0.653 & 0.653 \\
+ & Principal component & 0.616 (0.008) & 0.654 & -- \\
+ & Learned weights & 0.604 (0.008) & 0.655 & 0.597 \\
+ & ML proxy means test & 0.603 (0.007) & 0.655 & 0.600 \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes:} Untreated households. Persistently poor: bottom 40\% within country of later welfare (mean of consumption, asset, food security and income indices over both endlines) or of later consumption. Logistic regression of the poor indicator on the ranking; AUC from five folds grouped by village. "With consumption added" tests whether the ranking adds information beyond baseline consumption. India: model fit on the five countries and scored on India, which no ranking was trained on.
+\end{minipage}
+\end{table}

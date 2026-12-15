@@ -1,0 +1,10 @@
+,ITT,ITT by poverty tercile,,,Gradient (ITT),,Gradient per,
+,,Poorest,Middle,Least poor,Estimate,SE,participant,N
+Consumption,0.222***,0.247,0.084,0.334,-0.003,(0.231),-0.006,879
+Assets,0.721***,0.731,0.723,0.708,0.125,(0.355),0.240,879
+Income and revenues,0.669***,0.862,0.628,0.517,-0.454,(0.360),-0.873,879
+Financial inclusion,0.197**,-0.081,0.342,0.329,0.520,(0.319),1.000,879
+Food security,0.270***,0.302,0.265,0.243,-0.212,(0.237),-0.407,877
+,,,,,,,,
+Table: Out-of-sample check: effects by baseline poverty in India (endline 2),,,,,,,,
+"Notes: India holdout, never used in training any model. Intent-to-treat effects from doubly robust scores with the stratum treated share as propensity; the poverty index is ranked within India. Only 52% of assigned households took up the program, so the per-participant gradient divides by the take-up rate, assuming no effect on non-takers. Terciles rather than quintiles because of the smaller sample. * p<0.10, ** p<0.05, *** p<0.01.",,,,,,,,

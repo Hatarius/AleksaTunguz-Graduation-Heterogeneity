@@ -1,0 +1,31 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Index validity, check 6: classifying households against a reference measure}
+\label{tab:val_class}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+ & Ranking & AUC & Inclusion error & Exclusion error & $N$ \\
+\midrule
+Persistently poor, later welfare (untreated) & Consumption only & 0.605 & 0.362 & 0.482 & 5,982 \\
+ & Asset index only & 0.707 & 0.306 & 0.406 & 5,982 \\
+ & Equal-weight (primary) & 0.693 & 0.315 & 0.419 & 5,982 \\
+ & Principal component & 0.695 & 0.310 & 0.413 & 5,982 \\
+ & Learned weights & 0.725 & 0.288 & 0.383 & 5,982 \\
+ & ML proxy means test & 0.732 & 0.281 & 0.374 & 5,982 \\
+\addlinespace
+PPI below the median (Peru) & Consumption only & 0.648 & 0.377 & 0.411 & 2,051 \\
+ & Asset index only & 0.470 & 0.497 & 0.542 & 2,051 \\
+ & Equal-weight (primary) & 0.565 & 0.436 & 0.475 & 2,051 \\
+ & Principal component & 0.563 & 0.434 & 0.473 & 2,051 \\
+ & Learned weights & 0.523 & 0.463 & 0.505 & 2,051 \\
+ & ML proxy means test & 0.530 & 0.463 & 0.505 & 2,051 \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes:} No field-verified subsample exists, so two references stand in for ground truth: being in the bottom 40\% of later welfare without the program (untreated households, five countries) and having a PPI score below the median (Peru). Households are flagged as poor at the same headcount as the reference, within country. Inclusion error: share of non-poor households flagged; exclusion error: share of poor households missed.
+\end{minipage}
+\end{table}

@@ -1,0 +1,37 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Who gains most where heterogeneity is detected? Classification analysis (CLAN, endline 2)}
+\label{tab:clan}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Assets (causal forest)} & \multicolumn{3}{c}{Financial inclusion (neural net)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7} \\
+ & Least affected & Most affected & Difference & Least affected & Most affected & Difference \\
+\midrule
+Poverty index (0 = poorest) & 0.50 & 0.60 & 0.116*** & 0.47 & 0.65 & 0.181*** \\
+Household size & 5.60 & 6.30 & 0.676*** & 5.80 & 6.37 & 0.638*** \\
+Consumption pc & 0.49 & 0.54 & 0.059*** & 0.48 & 0.58 & 0.105*** \\
+Asset index & 0.45 & 0.61 & 0.171*** & 0.47 & 0.63 & 0.154*** \\
+Food security & 0.49 & 0.61 & 0.119*** & 0.49 & 0.56 & 0.077*** \\
+Total income & 0.59 & 0.51 & $-$0.077*** & 0.48 & 0.58 & 0.105*** \\
+Savings & 0.50 & 0.50 & 0.001** & 0.50 & 0.51 & 0.012*** \\
+Loans & 0.46 & 0.51 & 0.042*** & 0.51 & 0.50 & $-$0.011*** \\
+Livestock revenue & 0.50 & 0.50 & $-$0.007*** & 0.50 & 0.53 & 0.036*** \\
+Business income & 0.48 & 0.51 & 0.031*** & 0.49 & 0.53 & 0.041*** \\
+Paid labour income & 0.59 & 0.48 & $-$0.118*** & 0.50 & 0.52 & 0.023*** \\
+Physical health (respondent) & 0.51 & 0.51 & 0.002 & 0.50 & 0.52 & 0.019** \\
+Mental health (respondent) & 0.51 & 0.53 & 0.016 & 0.49 & 0.55 & 0.063*** \\
+Share Ghana & 0.01 & 0.24 & 0.225*** & 0.11 & 0.27 & 0.139*** \\
+Share Honduras & 0.58 & 0.01 & $-$0.565*** & 0.26 & 0.13 & $-$0.122*** \\
+Share Pakistan & 0.00 & 0.21 & 0.190*** & 0.29 & 0.04 & $-$0.244*** \\
+Share Peru & 0.38 & 0.03 & $-$0.336*** & 0.34 & 0.09 & $-$0.227*** \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes:} Assets and financial inclusion, the two outcomes with significant heterogeneity in Table \ref{tab:blp}. Bottom and top quintile of the effect proxy in the main half; medians over splits. Baseline variables are within-country percentiles unless stated. Differences from regressions with standard errors clustered at the randomization unit; adjusted $p$-values: * $p<0.10$, ** $p<0.05$, *** $p<0.01$. Ethiopia is the omitted country.
+\end{minipage}
+\end{table}

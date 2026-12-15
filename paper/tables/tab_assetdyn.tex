@@ -1,0 +1,25 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Exploratory asset dynamics: change in the asset index between endlines}
+\label{tab:assetdyn}
+\begin{threeparttable}
+\begin{tabular}{lrrr}
+\toprule
+ & OLS & 2SLS, linear & 2SLS, quadratic \\
+\midrule
+Endline-1 asset index & $-$0.299*** & 0.003 & 0.036 \\
+ & (0.026) & (0.064) & (0.067) \\
+Endline-1 asset index squared & $-$0.026*** & & $-$0.027 \\
+ & (0.008) & & (0.030) \\
+\midrule
+First-stage $F$ (endline-1 assets) & & 9.5 & 9.5 \\
+Households & 5,764 & 5,764 & 5,764 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Experimental sample. Outcome: endline-2 minus endline-1 asset index (control SD). Endline-1 assets instrumented with treatment interacted with country and poverty quintile (25 instruments); controls: baseline asset index with a missing flag and stratum fixed effects. A negative slope means households converge back towards a common level; a trap implies a positive slope over some range (an S-shape). Standard errors clustered at the unit of randomization. * $p<0.10$, ** $p<0.05$, *** $p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

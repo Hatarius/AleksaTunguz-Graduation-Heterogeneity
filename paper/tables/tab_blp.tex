@@ -1,0 +1,30 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Is there heterogeneity the ML proxies can detect? Best linear predictor and GATES difference (endline 2)}
+\label{tab:blp}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+ & & & \multicolumn{4}{c}{Pooled} & \multicolumn{2}{c}{Within country} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9} \\
+ & Proxy & ATE ($\beta_1$) & BLP slope ($\beta_2$) & $p$ & $\gamma_5-\gamma_1$ & $p$ & BLP slope ($\beta_2$) & $\gamma_5-\gamma_1$ \\
+\midrule
+Consumption & Causal forest & 0.099** & 1.064 & 0.219 & 0.184 & 0.252 & 0.642 & 0.083 \\
+ & & (0.028, 0.174) & ($-$0.244, 2.413) & & ($-$0.054, 0.426) & & ($-$0.911, 2.249) & ($-$0.153, 0.318) \\
+Assets & Causal forest & 0.186*** & 1.785*** & 0.000 & 0.410*** & 0.001 & 0.155 & 0.022 \\
+ & & (0.115, 0.255) & (0.833, 2.770) & & (0.186, 0.639) & & ($-$1.346, 1.757) & ($-$0.221, 0.258) \\
+Income and revenues & Boosting & 0.214*** & 0.126 & 0.627 & 0.125 & 0.762 & 0.108 & 0.089 \\
+ & & (0.130, 0.298) & ($-$0.134, 0.380) & & ($-$0.171, 0.404) & & ($-$0.152, 0.376) & ($-$0.204, 0.375) \\
+Financial inclusion & Neural net & 0.214*** & 0.389*** & 0.003 & 0.473** & 0.010 & 0.155 & 0.137 \\
+ & & (0.117, 0.307) & (0.150, 0.629) & & (0.137, 0.804) & & ($-$0.108, 0.424) & ($-$0.172, 0.451) \\
+Food security & Boosting & 0.079* & $-$0.140 & 0.564 & $-$0.118 & 0.604 & $-$0.142 & $-$0.091 \\
+ & & (0.010, 0.146) & ($-$0.394, 0.114) & & ($-$0.340, 0.107) & & ($-$0.404, 0.111) & ($-$0.311, 0.129) \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes:} Experimental sample; 100 splits of villages into halves balanced by country. Medians over splits; 90\% intervals in parentheses; $p$-values are twice the median $p$-value. BLP slope $\beta_2=1$: the proxy predicts effects perfectly; $0$: no detectable heterogeneity. "Within country" compares households only within the same country. * $p<0.10$, ** $p<0.05$, *** $p<0.01$.
+\end{minipage}
+\end{table}

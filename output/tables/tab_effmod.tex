@@ -1,0 +1,30 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Is the gradient about poverty? The endline-2 gradient holding correlates of poverty fixed}
+\label{tab:effmod}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+ & Baseline & + Household & + Composition & Within & Equivalence- & Within stratum, \\
+ & gradient & size & and health & stratum & scale index & both endlines \\
+\midrule
+Consumption & $-$0.089 & $-$0.067 & $-$0.055 & $-$0.119 & $-$0.120 & $-$0.095 \\
+ & (0.089) & (0.091) & (0.091) & (0.096) & (0.088) & (0.076) \\
+Assets & 0.007 & $-$0.003 & 0.011 & $-$0.058 & 0.017 & $-$0.060 \\
+ & (0.089) & (0.088) & (0.087) & (0.089) & (0.089) & (0.078) \\
+Income and revenues & 0.274** & 0.270** & 0.256** & 0.186 & 0.277** & 0.170* \\
+ & (0.113) & (0.113) & (0.116) & (0.121) & (0.112) & (0.092) \\
+Financial inclusion & 0.307** & 0.297** & 0.293** & 0.242* & 0.343*** & 0.210** \\
+ & (0.125) & (0.124) & (0.121) & (0.125) & (0.126) & (0.092) \\
+Food security & 0.077 & 0.084 & 0.099 & 0.064 & 0.068 & $-$0.043 \\
+ & (0.088) & (0.088) & (0.090) & (0.095) & (0.088) & (0.075) \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes:} Experimental sample. Each cell is the coefficient on the poverty index (0 poorest, 1 least poor) in a regression of the doubly robust scores on the index and the listed controls. (3) adds household composition, head's schooling, respondent's age, physical and mental health and country dummies; (4) adds randomization-stratum fixed effects; (5) uses consumption per equivalent adult (household consumption divided by the square root of size) in the index; (6) averages each household's endline-1 and endline-2 scores and adds stratum fixed effects. Standard errors clustered at the unit of randomization. * $p<0.10$, ** $p<0.05$, *** $p<0.01$.
+\end{minipage}
+\end{table}

@@ -1,0 +1,22 @@
+,Ethiopia,Ghana,Honduras,Pakistan,Peru
+,(Tigray),(Northern),(Lempira),(Sindh),(Cusco)
+A. Design and package,,,,,
+Households,925,"2,606","2,403","1,299","2,284"
+Villages,10,154,80,66,86
+Randomized by,Household,"Village, then household","Village, then household",Household,"Village, then household"
+Share assigned to treatment^a,0.50,0.51,0.50,0.51,0.51
+Controls in pure-control villages^b,0.00,0.67,0.50,0.00,0.50
+Package value (USD PPP),"1,228",680,724,"2,048","1,095"
+Most common asset,Sheep and goats,Goats and hens,Chickens,Goats,Guinea pigs
+Asset transfers,Jun 2010--Jan 2011,Jul 2011--Jul 2012,Aug 2009--Aug 2010,Dec 2008--May 2010,Feb 2011--Jun 2011
+B. Timing (months between survey midpoints),,,,,
+Baseline to transfer,6,10,15,11,7
+Transfer to endline 1,21,18,25,25,29
+Endline 1 to endline 2,13,12,13,7,12
+Transfer to endline 2,34,30,38,32,41
+C. Share of households surveyed,,,,,
+Endline 1,0.99,0.99,0.95,0.83,0.92
+Endline 2,0.98,0.94,0.93,0.79,0.89
+,,,,,
+Table: The five sites of the experiment,,,,,
+Notes: ^aAmong households in randomized strata. ^bShare of control households living in villages where no one was treated. Package value is the direct cost of the asset and stipend per household. Dates and months are from Figure 1 of Banerjee et al. (2015).,,,,,

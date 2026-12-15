@@ -1,0 +1,22 @@
+,Baseline,,,Endline 1,,Endline 2,
+,Control,Treated,Norm. diff.,Control,Treated,Control,Treated
+A. Outcomes,,,,,,,
+Consumption per person (USD/month),75.22,74.40,-0.028,83.01,84.36,80.78,84.41
+Asset index (SD),-0.03,0.02,0.049^**,-0.02,0.21,-0.03,0.17
+Food security index (SD),0.03,0.01,-0.021,-0.02,0.06,-0.00,0.09
+Income and revenue (USD/month),90.27,90.99,-0.002,193,235,232,274
+Savings (USD),57.55,53.64,-0.005,90.45,223,98.36,162
+Loans outstanding (USD),230,219,-0.019,189,185,315,287
+Self-rated economic status (1--10),3.10,2.97,-0.065^**,4.00,4.35,3.81,4.11
+B. Baseline characteristics,,,,,,,
+"Poverty index (0 = poorest, 1 = least poor)",0.50,0.50,-0.012,,,,
+Household size,5.87,5.95,0.017,,,,
+Respondent physical health (index),-0.02,-0.01,0.003,,,,
+Respondent mental health (index),-0.01,-0.01,0.005,,,,
+C. Sample,,,,,,,
+Households,"3,304","3,368",,"3,073","3,160","2,976","3,050"
+Share surveyed,1.00,1.00,,0.930,0.938,0.901,0.906
+Joint balance test (p-value),,,0.01,,,,
+,,,,,,,
+Table: Outcomes and baseline characteristics by treatment arm and survey round,,,,,,,
+"Notes: Experimental sample (households in randomized strata; pure-control villages excluded), means. Dollar values are 2014 USD PPP, winsorized at the 99th percentile within country and round. Normalized difference: treated minus control within randomization stratum, divided by the pooled standard deviation; stars from stratum fixed-effects regressions clustered at the unit of randomization. The joint test regresses treatment on all baseline variables. Savings were not recorded at baseline in Ethiopia and Pakistan. * p<0.10, ** p<0.05, *** p<0.01.",,,,,,,

@@ -1,0 +1,30 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Benchmark Exercise: recovering the experimental effect from a deliberately biased sample}
+\label{tab:benchmark}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrcrrlrc}
+\toprule
+ & Estimate & 95\% CI & CI width & Gap & Sample & $N$ & $S$ included \\
+\midrule
+Experimental benchmark $\hat\tau_{RCT}$ & 0.104 & [0.057, 0.157] & 0.100 & -- & Experimental & 6,008 & -- \\
+\midrule
+Naive difference in means & 0.395 & [0.321, 0.467] & 0.146 & 0.290 & Biased & 2,961 & No \\
+IPW (logistic propensity) & 0.163 & [0.062, 0.248] & 0.186 & 0.059 & Biased & 2,961 & Yes \\
+Doubly robust, linear nuisances & 0.136 & [0.030, 0.241] & 0.210 & 0.031 & Biased & 2,961 & Yes \\
+Doubly robust, gradient boosting nuisances & 0.177 & [0.058, 0.297] & 0.238 & 0.073 & Biased & 2,961 & Yes \\
+Doubly robust, gradient boosting, S hidden & 0.237 & [0.152, 0.322] & 0.170 & 0.132 & Biased & 2,961 & No \\
+Linear DML (Lasso and logistic nuisances) & 0.139 & [0.055, 0.223] & 0.168 & 0.034 & Biased & 2,961 & Yes \\
+Non-linear DML (gradient boosting nuisances) & 0.119 & [0.034, 0.205] & 0.171 & 0.015 & Biased & 2,961 & Yes \\
+Causal forest (ATE) & 0.162 & [$-$0.006, 0.331] & 0.338 & 0.058 & Biased & 2,961 & Yes \\
+DoWhy backdoor (linear regression) & 0.136 & [0.044, 0.227] & 0.182 & 0.031 & Biased & 2,961 & Yes \\
+Best method (Non-linear DML), S hidden & 0.245 & [0.169, 0.321] & 0.153 & 0.141 & Biased & 2,961 & No \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Notes:} Outcome: consumption per person at endline 2 (control SD). Benchmark: ANCOVA on the experimental sample. Biased sample: Recipe B keep-rule with $S$ = baseline consumption per person, $\gamma=1.5$, seed 2026. Hidden-$S$ rows drop $S$ and food consumption per person. Cross-fitting uses five village-grouped folds. Gap: estimate minus benchmark.
+\end{minipage}
+\end{table}

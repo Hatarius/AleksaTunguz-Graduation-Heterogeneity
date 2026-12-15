@@ -1,0 +1,15 @@
+,Control mean,Difference,SE,Normalized diff.,p-value,N
+Poverty index (0 to 1),0.50,-0.003,(0.006),-0.012,0.60,"9,517"
+Household size,6.07,0.049,(0.059),0.017,0.41,"9,517"
+Consumption pc (USD),70.65,-3.164*,(1.703),-0.044,0.06,"9,235"
+Asset index (SD),0.00,0.050**,(0.024),0.046,0.04,"9,340"
+Food security index (SD),-0.00,-0.022,(0.023),-0.021,0.36,"9,332"
+Income and revenues index (SD),0.00,-0.006,(0.025),-0.006,0.79,"9,366"
+Financial inclusion index (SD),-0.00,-0.040,(0.025),-0.038,0.11,"9,356"
+Self-rated economic status (1 to 10),2.87,-0.129**,(0.059),-0.066,0.03,"4,550"
+Physical health index,-0.01,0.003,(0.021),0.003,0.89,"9,252"
+Mental health index,-0.02,0.005,(0.025),0.005,0.84,"7,922"
+"Joint test, all variables (p-value)",,,,,0.04,"9,517"
+,,,,,,
+Table: Baseline balance between treatment and control households,,,,,,
+"Notes: Five-country sample. Each row regresses the baseline variable on treatment with randomization-stratum fixed effects; standard errors clustered at the unit of randomization. The normalized difference divides the difference by the pooled standard deviation. The joint test regresses treatment on all variables and missing-value flags with stratum fixed effects (cluster-robust Wald test). Health indices are averages over the surveyed adults. * p<0.10, ** p<0.05, *** p<0.01.",,,,,,
